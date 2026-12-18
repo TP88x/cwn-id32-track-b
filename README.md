@@ -55,7 +55,7 @@ flowchart LR
 
 | ระยะ | งาน | สถานะ |
 |---|---|---|
-| A | Requirement และ Design | ⏳ กำลังทำ |
+| A | Requirement และ Design | ✅ เสร็จ · [docs/](hw/docs/) |
 | B | Planning และ Build (ทีม AI) | ⬜ |
 | M | เทรนโมเดลบนเครื่องเช่า | ⬜ |
 | C | Deploy และวัดผลบน GPU จริง | ⬜ |
