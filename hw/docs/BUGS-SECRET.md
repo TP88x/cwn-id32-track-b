@@ -14,13 +14,13 @@
 
 ## ตำแหน่งในโค้ด
 
-ทุกจุดอ่านค่าจากฟังก์ชันเดียว `bugMode()` ใน `hw/app/src/lib/config.ts` จึงค้นหาได้ทั้งหมดด้วยคำว่า `bugMode()`
+ทุกจุดอ่านค่าจากฟังก์ชันเดียว `bugMode()` ใน `hw/app/web/src/lib/config.ts` จึงค้นหาได้ทั้งหมดด้วยคำว่า `bugMode()`
 
 | บั๊ก | ไฟล์ | โค้ดที่ต่าง |
 |---|---|---|
-| BUG-1 | `hw/app/src/lib/rules.ts` | `const r1 = bugMode() ? d >= 1 : d > 1;` |
-| BUG-2 | `hw/app/src/lib/rules.ts` | `const r3Alert = bugMode() ? m >= 1 : m >= 2;` |
-| BUG-3 | `hw/app/src/lib/admission.ts` | `const limit = bugMode() ? 201 : 200;` (ใช้เฉพาะตอนตัดสินรับหรือปฏิเสธ · สูตร `Retry-After` ใช้ 200 เสมอ) |
+| BUG-1 | `hw/app/web/src/lib/rules.ts` | `const r1 = bugMode() ? d >= 1 : d > 1;` |
+| BUG-2 | `hw/app/web/src/lib/rules.ts` | `const r3Alert = bugMode() ? m >= 1 : m >= 2;` |
+| BUG-3 | `hw/app/web/src/lib/admission.ts` | `const limit = bugMode() ? 201 : 200;` (ใช้เฉพาะตอนตัดสินรับหรือปฏิเสธ · สูตร `Retry-After` ใช้ 200 เสมอ) |
 
 ## สิ่งที่ไม่เปลี่ยน
 
