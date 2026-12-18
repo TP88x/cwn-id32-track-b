@@ -351,3 +351,26 @@ prompt ภาษาอังกฤษสั่งให้ตอบ JSON 1 ก�
 </details>
 
 ผลของขั้นนี้: [`results/answers/B1-B3.md`](results/answers/B1-B3.md) · [`plan/`](plan/) · [`agent-team/`](agent-team/)
+
+## ซ้อมบน GPU ก่อนระยะ M (19 ธ.ค. 2569 00:42–01:05)
+
+### การตัดสินใจของผู้สอบ
+
+Claude Code ถามว่าจะเปิดเครื่องจริงเลย หรือซ้อมบน GPU สั้น ๆ ก่อน · ผู้สอบเลือก **"ซ้อมบน GPU สั้นๆ ก่อน (แนะนำ)"**:
+เขียนสคริปต์คุมเครื่อง แล้วเปิด sandbox ซ้อมคนละชื่อกับป้ายเครื่อง ราว 20–30 นาที ลองเทรนแบบ DDP และเปิด serve แก้จนผ่าน แล้วค่อยเปิดเครื่องจริง
+
+### สิ่งที่ Claude Code ทำ
+
+- เครื่องซ้อม: Modal Sandbox `rh-32b` ใน app `hw-probe` (ไม่ใช่ป้ายเครื่อง) · `L4:2` · ปิดตัวเองใน 1.5 ชั่วโมง · ใช้ภาพ validation 50 ใบเป็นชุดแทนชุดวัดผลลับ (ชุดลับไม่ขึ้นเครื่องซ้อม) · ไม่มี recorder · ผลซ้อมไม่อยู่ใน `results/`
+- คำสั่งที่รันบนเครื่องซ้อม:
+  - `python3 -c "import torch, vllm, transformers, peft"` → torch 2.14.0+cu130 · `True 2` · vLLM 0.35.0 · transformers 5.25.1 · peft 0.22.0
+  - `python3 ai/train/prepare_data.py` → ราว 2 นาที · train 425 (ใช้เทรน 414 · label เสีย 11) · val 50 · โหลด Qwen3-VL-2B 4.2 GB
+  - `python3 ai/train/train.py --gpus 2 --epochs 1 --max-steps 8 --budget-min 20` → DDP 2 ใบ bf16 · ราว 6 วินาทีต่อ step · 52 step ต่อ epoch · val 75 วินาที · ได้ `adapter.tar.gz`
+  - `bash ai/serve/start.sh c3` → vLLM 2 replica พร้อมใน 232 วินาที (ครั้งแรก) · `start.sh nginx c3` · `start.sh check` → ไม่มี key 401 · key ผิด 401 · ทั้ง 2 ชื่อโมเดลตอบ 200 ผ่าน NGINX
+  - `eval_quality.py val` → 87 วินาที · `eval_quality.py --hidden-dir <ชุดแทน> --out-dir /root/rh_q hidden` → 81 วินาที · 50/50 ไม่มี error · มี `logprobs`
+  - `loadgen.py --config c3 --levels 8,32,128 --warmup 5 --measure 20 --out-dir /root/rh_out` → 0 error · 128 คนพร้อมกัน 25 คำขอ/วินาที · กระจาย 2 GPU เท่ากัน
+  - `failover.py --n-users 16 --time-scale 0.5 --out-dir /root/rh_out` → `start.sh kill gpu1` · error [0,30) 0 · [30,40) 8 · [40,90) 0 · pass · เปิด replica กลับใน 105 วินาที
+
+### ผล
+
+ไม่ต้องแก้โค้ดของแทร็ก B · ข้อสังเกตสำหรับระยะ M: เทรน 4 epoch ใช้ราว 26 นาที (อยู่ในงบ 55 นาที) · การสลับ c1 → c2 → c3 ในระยะ `load` ต้องเผื่อเวลาเปิด vLLM ใหม่ครั้งละราว 2 นาที
