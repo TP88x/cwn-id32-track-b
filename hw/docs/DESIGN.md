@@ -268,7 +268,7 @@ Use null for a value you cannot read.
 
 1. G12: ต้องเป็นผู้ส่งงาน (ผู้ตรวจทานและผู้ดูแลระบบได้ 403)
 2. G1: จำนวนไฟล์ 1–30 → ไม่ผ่านตอบ 400
-3. **G3: `urgent=true` และจำนวนไฟล์ > 5 → 400** (`BUG_MODE` ไม่แตะข้อนี้)
+3. **G3: `urgent=true` และจำนวนไฟล์ > 5 → 400**
 4. G2: ทุกไฟล์ ≤ 5,242,880 ไบต์ และ magic bytes เป็น JPEG (`FF D8 FF`) หรือ PNG (`89 50 4E 47`) → ไม่ผ่านตอบ 400 · อ่านกว้างและสูงจาก header ของภาพเก็บไว้
 5. G6 (หัวข้อ 6.4) แล้ว INSERT ใน transaction เดียวกัน
 
@@ -542,4 +542,4 @@ docker compose up -d --build
 | V14 | `staff2` ไม่เห็นของ `U1` · `admin1` ส่งงานและแก้ผลไม่ได้ · `staff1` เปิด `/telemetry` ไม่ได้ | G12 | — | 1 |
 | V15 | ส่ง 30 รายการ → `upstream-row` 2 แถว `data-count` > 0 และ `nginx_access.log` มี upstream 2 ที่อยู่ | — | — | 1 |
 | V16 | `docker compose stop mock-ai-1` → รอ 10 วินาที → ส่ง 20 รายการ → ไม่มี `ERROR` | — | NGINX ลองตัวถัดไปเมื่อเชื่อมต่อไม่ได้ | 1 |
-| V17 | `BUG_MODE=1` แล้วชุดทดสอบไม่ผ่านอย่างน้อย 3 กติกา | R1 · R3 · G6 | [BUGS-SECRET.md](BUGS-SECRET.md) | 1 |
+| V17 | `BUG_MODE=1` แล้วชุดทดสอบไม่ผ่านอย่างน้อย 3 กติกา (ในกลุ่ม R1–R4 และ G3–G6) | — | [BUGS-SECRET.md](BUGS-SECRET.md) | 1 |
