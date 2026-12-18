@@ -1,0 +1,5 @@
+# ai/eval · B11 · Python 3.11 on the rented machine
+# eval_quality.py: standard library (http.client + ThreadPoolExecutor) + Pillow for the image resize shared with
+# ai/train/common.py (long side 1280 + JPEG q90, DESIGN 5) · metrics.py: standard library only
+Pillow>=10
+pytest>=8          # optional: test_eval.py also runs as `python3 test_eval.py` (fake NGINX on 127.0.0.1, no GPU)

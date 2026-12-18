@@ -1,0 +1,195 @@
+{
+ "name": "invoiceflow-32b",
+ "goal": "สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "docker-compose.yml",
+   "done": "docker compose config -q ผ่าน · มี service web db nginx mock-ai-0 mock-ai-1 · cd web && npm install && npx tsc --noEmit ผ่าน · STUDENT_TAG · ชื่อ project `invoiceflow` และพอร์ต mock เป็นของแทร็ก B",
+   "detail": "คัดลอก docker-compose.yml · .env.example · web/ (package.json tsconfig next.config Dockerfile config.ts db.ts) จากแทร็ก A แล้วปรับตาม DESIGN.md แทร็ก B หัวข้อ 1 2 11.1 11.2 · migration ตาม ER หัวข้อ 2 (ช่อง answer ของใบแจ้งหนี้ · conf_pct) · mock-ai-0/1 ฟังพอร์ต 8001/8002 · ห้ามเขียนกติกา หน้าเว็บ หรือ Dispatcher (เป็นของบล็อกอื่น) · docker-compose.yml ต้องมี `name: invoiceflow` (ของแทร็ก A คือ roadcount ห้ามซ้ำ เพราะใช้ docker ตัวเดียวกัน)",
+   "timeout": 2700
+  },
+  {
+   "id": "B02",
+   "title": "แปลงคำตอบ DC-1 + กติกา R1–R4 + G7 + BUG_MODE",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 3,
+   "output": "web/src/lib/rules.ts",
+   "done": "cd web && npx vitest run src/lib/rules.test.ts src/lib/answer.test.ts ผ่าน · ครบทุกค่าขอบ R1–R4 · TC-R1-4 · TC-PRI-1 · TC-PRI-2 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · เมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts · แปลง \"$ 192,81\"→19281 และ \"$ 8 825,67\"→882567 ด้วยเลขจำนวนเต็ม",
+   "detail": "web/src/lib/answer.ts แปลง raw.text (JSON 7 ช่อง) เป็น answer ตามโจทย์ข้อหัวข้อ 2 และ 4 และ DESIGN.md หัวข้อ 5.2 · conf_pct = floor(exp(ผลรวม logprob ของ token ในค่า gross)*100) ห้ามให้โมเดลพิมพ์ความมั่นใจ · rules.ts ตามโจทย์ข้อหัวข้อ 5 และ DESIGN.md หัวข้อ 7 · bugMode() จาก config.ts",
+   "timeout": 2700
+  },
+  {
+   "id": "B03",
+   "title": "รับชุดงาน G1 G2 G3 G6 + API ส่งชุด",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "web/src/lib/admission.ts",
+   "done": "cd web && npx vitest run src/lib/admission.test.ts ผ่าน: ขนาดชุด 0/30/31 · 5 MB พอดีและเกิน · magic bytes · ด่วน 5/6 · P+n 199/200/201 กับ Retry-After=60 · BUG-3 ตาม BUGS-SECRET.md · route POST /api/batches",
+   "detail": "เริ่มจาก admission.ts และ route ของแทร็ก A แล้วปรับตาม DESIGN.md แทร็ก B หัวข้อ 6.1 6.4 (ตัวแปร limit ที่ BUG_MODE เปลี่ยนใช้เฉพาะตอนตัดสินรับ · สูตร Retry-After ใช้ 200 เสมอ)",
+   "timeout": 2700
+  },
+  {
+   "id": "B04",
+   "title": "Outbox + Dispatcher G4 G5 ด้วย chat completions",
+   "size": "M",
+   "depends_on": [
+    "B01",
+    "B02"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "output": "web/src/lib/dispatcher.ts",
+   "done": "cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลครั้งที่ 3 · poison เป็น ERROR attempts=3 · JSON แปลงไม่ได้เป็น ERROR · body ไป POST /v1/chat/completions ตรง DESIGN.md หัวข้อ 5 (logprobs · temperature 0 · max_tokens 256 · ภาพย่อด้านยาว 1280 JPEG q90)",
+   "detail": "เริ่มจาก dispatcher.ts ของแทร็ก A แล้วเปลี่ยน API contract เป็น OpenAI-compatible ตาม DESIGN.md แทร็ก B หัวข้อ 5 และ 6.2 6.3 · system prompt อ่านจากไฟล์ ai/prompt/system.txt (ถ้ายังไม่มี ใช้ร่างใน DESIGN.md หัวข้อ 5.1) · DISPATCH_CONCURRENCY ค่าเริ่มต้น 8 · API ทดสอบ /api/test/reset และ /api/test/dispatcher",
+   "timeout": 2700
+  },
+  {
+   "id": "B05",
+   "title": "mock-ai แบบ OpenAI-compatible + NGINX โหมดจำลอง",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "mock-ai/server.js",
+   "done": "mock ตอบ /v1/chat/completions จาก X-Item-Name: n10000_v700_g10700_m0 ได้ยอด \"$ 107,00\" · m2 ทำให้ invoice_no และ invoice_date เป็น null · g0 ทำให้ gross เป็น null · logprobs ของ token ใน gross รวมเป็น ln(0.905) · poison 500 เสมอ · fail2 500 เมื่อ X-Attempt<=2 · nginx/nginx.conf ผ่าน nginx -t",
+   "detail": "ตาม DESIGN.md แทร็ก B หัวข้อ 11.3 และหัวข้อ 5 (ไม่มี state · หน่วง MOCK_DELAY_MS) · NGINX ตาม DESIGN.md หัวข้อ 9.2 แต่ upstream เป็น mock-ai-0:8001 mock-ai-1:8002 · proxy_buffering off · log_format hw เดียวกับแทร็ก A",
+   "timeout": 2700
+  },
+  {
+   "id": "B06",
+   "title": "หน้าเว็บ + ล็อกอิน + สิทธิ์ + แก้ผล ของใบแจ้งหนี้",
+   "size": "M",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/src/app/results/page.tsx",
+   "done": "ทุกหน้าและทุก data-testid ใน DESIGN.md แทร็ก B หัวข้อ 11.4 มีครบ (ยกเว้น report และ telemetry) · หน้าผลแสดงค่าที่อ่านได้ทุกช่องและเหตุผลของสถานะ · เปิดภาพต้นฉบับได้ · npx tsc --noEmit ผ่าน",
+   "detail": "เริ่มจากหน้าของแทร็ก A แล้วปรับข้อความ บทบาท แผนก และช่องข้อมูลตาม USER-STORIES.md และ DESIGN.md แทร็ก B หัวข้อ 8 และ 11 · data-testid ตรงทุกตัวอักษร",
+   "timeout": 2700
+  },
+  {
+   "id": "B07",
+   "title": "รายงานรายวัน CSV + /telemetry",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "web/src/lib/report.ts",
+   "done": "cd web && npx vitest run src/lib/report.test.ts ผ่าน: สีแดงเมื่อ < 80.0 ที่ 79.9/80.0/80.1 · NA เมื่อตัวหาร 0 · CSV คอลัมน์ date,unit,total,ok,warn,alert,invalid,error,ok_rate · /telemetry จับกลุ่ม GPU จากพอร์ต 8001/8002",
+   "detail": "เริ่มจาก report.ts และหน้า /report /telemetry ของแทร็ก A · เปลี่ยนเกณฑ์เป็น 80.0 และ unit เป็นแผนก ตาม DESIGN.md แทร็ก B",
+   "timeout": 2700
+  },
+  {
+   "id": "B08",
+   "title": "system prompt ที่ใช้ทั้ง Baseline เทรน และ Serving",
+   "size": "S",
+   "depends_on": [],
+   "skill": "best_of",
+   "n": 2,
+   "difficulty": 3,
+   "output": "ai/prompt/system.txt",
+   "done": "prompt ภาษาอังกฤษสั่งให้ตอบ JSON 1 ก้อน 7 ช่องเรียง invoice_no invoice_date seller client net vat gross · ช่องที่อ่านไม่ได้เป็น null · ยอดเงินคัดลอกตามที่พิมพ์ในใบ · ไม่มีข้อความอื่นนอก JSON · ไม่ขอให้โมเดลบอกความมั่นใจ · สั้นพอสำหรับ max_tokens 256",
+   "detail": "ตอบเนื้อหาไฟล์ทั้งไฟล์ในคำตอบ · อ้างโจทย์ข้อหัวข้อ 4 และร่างใน DESIGN.md แทร็ก B หัวข้อ 5.1 · ห้ามดูหรือปรับตาม split test",
+   "timeout": 1200
+  },
+  {
+   "id": "B09",
+   "title": "เตรียมข้อมูล + สคริปต์เทรน LoRA Qwen3-VL-2B",
+   "size": "L",
+   "depends_on": [
+    "B08"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/train/train.py",
+   "done": "python ai/train/prepare_data.py --limit 4 รันจบ · python ai/train/train.py --smoke --dry-run ตรวจ config และ dataset ได้โดยไม่ต้องมี GPU · เขียน split.json train-config.json (seed lora_rank epoch batch_size learning_rate image_size) train-log.csv (ts_utc ทุก step) val-log.csv curves.png model-card.json ตามรูปแบบใน README หัวข้อรูปแบบของไฟล์ผล",
+   "detail": "prepare_data.py: katanaml-org/invoices-donut-data-v1 ใช้เฉพาะ train 425 และ validation 50 (ห้าม test) · เป้าหมายคือ JSON 7 ช่องจาก ground_truth ตามรูปแบบใน prompt จาก {{file:B08}} · ย่อภาพด้วย image_size เดียวกับ Dispatcher · train.py: LoRA ด้วย peft · seed=SEED · bf16 บน L4 · หยุดเองก่อน 55 นาที · ใช้ GPU 1 ใบหรือ DDP 2 ใบตาม flag · บันทึก adapter + adapter.tar.gz · val ทุก epoch · ดูแนวคิดจาก lab3_qlora",
+   "timeout": 3600
+  },
+  {
+   "id": "B10",
+   "title": "Serving vLLM 2 replica + NGINX ฝั่ง GPU",
+   "size": "M",
+   "depends_on": [
+    "B05"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "ai/serve/start.sh",
+   "done": "start.sh เปิด vLLM 2 ตัว GPU 0 พอร์ต 8001 และ GPU 1 พอร์ต 8002 ด้วย --enable-lora --lora-modules invoiceflow-lora=<adapter> · baseline เรียกด้วยชื่อโมเดลตั้งต้น · ai/serve/nginx/nginx.conf nginx_c1.conf nginx_c2.conf ผ่าน nginx -t และใช้ log_format เดียวกับ B05 · healthcheck รอจนพร้อม",
+   "detail": "ตาม README หัวข้อ 2 แทร็ก และ DESIGN.md แทร็ก B หัวข้อ 9.1 9.2 · --max-num-seqs 256 --gpu-memory-utilization 0.90 · API key อยู่ใน include ที่ไม่ commit · ดูแนวคิดจาก lab7_llm_serving_lb",
+   "timeout": 2700
+  },
+  {
+   "id": "B11",
+   "title": "วัดคุณภาพบนชุดวัดผลลับ + validation",
+   "size": "M",
+   "depends_on": [
+    "B10"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "ai/eval/eval_quality.py",
+   "done": "eval_quality.py ส่งทุกใบตาม ORDER ผ่าน NGINX ทั้ง baseline และ trained เขียน predictions.jsonl ตาม schema แทร็ก B (raw.text logprobs answer) · metrics.py คำนวณ acc_invoice_no acc_invoice_date acc_gross acc_all ได้ตรงตัวอย่างในโจทย์ข้อหัวข้อ 6 (80.0 80.0 80.0 40.0) · answer คำนวณซ้ำจาก raw ได้ด้วยฟังก์ชันแปลงเดียวกับเว็บ",
+   "detail": "ตาม README หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ · schema ของ predictions.jsonl · ค่าที่ได้จาก nonce · ห้ามส่งภาพชุดวัดผลลับออกนอกเครื่องที่เช่า · ใช้ prompt image_size temperature 0 max_tokens 256 ชุดเดียวกับ Dispatcher · เขียนลง ~/hw/results/quality และ val_predictions.jsonl ลง ~/hw/results/train",
+   "timeout": 2700
+  },
+  {
+   "id": "B12",
+   "title": "ยิงโหลด 3 แบบ + Failover + summary (streaming TTFT)",
+   "size": "M",
+   "depends_on": [
+    "B10"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/loadgen/loadgen.py",
+   "done": "loadgen.py ยิงแบบ stream ทั้ง 3 แบบตาม README หัวข้อ การวัด Serving บันทึก ttft_ms และ speed_tps ต่อคำขอลง loadgen_raw.jsonl · summarize.py คำนวณ p95 ttft p5 speed error ความจุลง summary.json · failover.py บันทึก failover_timeline.json · ทดสอบกับ mock ผ่าน",
+   "detail": "เริ่มจาก loadgen ของแทร็ก A แล้วเปลี่ยนเป็น streaming chat completions · request_id ตรงกับ nginx_access.log 1:1 · ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len] · เขียนลง ~/hw/results/serving",
+   "timeout": 2700
+  },
+  {
+   "id": "B13",
+   "title": "รวมระบบ + ทดสอบ V1–V17 แบบอัตโนมัติ",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "exclusive": true,
+   "output": "INTEGRATION.md",
+   "done": "docker compose up -d --build แล้ว /api/health ตอบ 200 · scripts/smoke.sh ตรวจ V1 V2-V5 V6-V16 ผ่านกับ BUG_MODE=0 และพบไม่ผ่าน ≥ 3 กติกาเมื่อ BUG_MODE=1 · INTEGRATION.md บันทึกผลทุกข้อและสิ่งที่แก้",
+   "detail": "บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · ใช้ docker ใน container · ตรวจตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 5 · ทำให้ npx tsc --noEmit และ npx vitest run ผ่านทั้งหมด",
+   "timeout": 3600
+  }
+ ]
+}

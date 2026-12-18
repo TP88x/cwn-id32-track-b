@@ -1,0 +1,3 @@
+# smoke / dry-run output of prepare_data.py --limit and train.py --smoke (never submitted)
+.smoke/
+__pycache__/

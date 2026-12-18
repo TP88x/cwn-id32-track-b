@@ -1,0 +1,34 @@
+upstream mock_ai {
+    least_conn;
+    server mock-ai-0:8001 max_fails=1 fail_timeout=10s;
+    server mock-ai-1:8002 max_fails=1 fail_timeout=10s;
+}
+
+map $http_authorization $ai_key_ok {
+    default 0;
+    "Bearer ${AI_API_KEY}" 1;
+}
+
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-32b-xp4xcb';
+
+server {
+    listen 8080;
+    access_log /var/log/hw/nginx_access.log hw;
+    error_log /var/log/hw/nginx_error.log warn;
+    client_max_body_size 32m;
+
+    add_header X-Request-Id $request_id always;
+    add_header X-Upstream $upstream_addr always;
+    add_header X-Upstream-Status $upstream_status always;
+
+    location / {
+        if ($ai_key_ok = 0) { return 401; }
+        proxy_pass http://mock_ai;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_buffering off;
+        proxy_next_upstream error timeout non_idempotent;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 120s;
+    }
+}

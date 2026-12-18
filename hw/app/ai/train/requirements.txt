@@ -1,0 +1,13 @@
+# ai/train · Python 3.11 on the rented GPU machine (tested on the dev machine with Python 3.12 + CPU torch 2.16)
+# Install torch first with the wheel that matches the machine's CUDA, or let vLLM bring it (vllm 0.35.0 pins torch 2.14.0):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# transformers is kept inside vllm 0.35.0's range (>=5.16.1,<5.26) so training and serving share one environment.
+transformers==5.25.1     # Qwen3-VL (Qwen3VLForConditionalGeneration, Qwen3VLProcessor) · checked against this version
+peft==0.22.0             # LoRA adapter saved as adapter_config.json + adapter_model.safetensors (vLLM --lora-modules)
+accelerate==1.16.0
+safetensors>=0.4
+huggingface_hub>=0.30    # hf_hub_download of the train / validation parquet only (never test)
+pyarrow>=15
+pillow>=10               # resize to image_size 1280 + JPEG q90 (common.resize_jpeg)
+numpy>=1.26
+matplotlib>=3.8          # curves.png

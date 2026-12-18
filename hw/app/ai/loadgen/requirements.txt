@@ -1,0 +1,7 @@
+# ai/loadgen · B12 · Python 3.11+ on the rented node. loadgen.py / failover.py / summarize.py use the standard library
+# (asyncio HTTP/1.1 + SSE client written in loadgen.py: one keep-alive connection per user, no retries) plus Pillow,
+# which ai/train/common.py resize_jpeg needs to shrink each hidden_eval picture to image_size 1280 (JPEG q90).
+Pillow>=10.0
+# Optional: a faster event loop for the 256/512-user levels; loadgen.py uses it automatically when installed.
+uvloop>=0.19 ; sys_platform != "win32"
+# mock_e2e.sh additionally needs (not pip): docker image nginx:1.27 · node 20+ (mock_vllm.js) · curl · nsenter (root)

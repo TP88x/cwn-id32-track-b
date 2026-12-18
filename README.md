@@ -56,7 +56,7 @@ flowchart LR
 | ระยะ | งาน | สถานะ |
 |---|---|---|
 | A | Requirement และ Design | ✅ เสร็จ · [docs/](hw/docs/) |
-| B | Planning และ Build (ทีม AI) | ⬜ |
+| B | Planning และ Build (ทีม AI) | ✅ เสร็จ · 13 บล็อก · [plan/](hw/plan/) · [app/](hw/app/) |
 | M | เทรนโมเดลบนเครื่องเช่า | ⬜ |
 | C | Deploy และวัดผลบน GPU จริง | ⬜ |
 | D | Verification (โหมดจำลอง) | ⬜ |
@@ -67,6 +67,7 @@ flowchart LR
 | ระยะ | ไฟล์ |
 |---|---|
 | A | [User Stories](hw/docs/USER-STORIES.md) · [Requirements](hw/docs/REQUIREMENTS.md) · [Design](hw/docs/DESIGN.md) · [Test Data](hw/docs/TEST-DATA.md) |
+| B | [แผน](hw/plan/PLAN.md) · [รายงานแผนเทียบของจริง](hw/plan/REPORT.md) · [blocks.json](hw/plan/blocks.json) · [ทีม AI](hw/agent-team/board.md) · [ผลรวมระบบ](hw/app/INTEGRATION.md) |
 | หลักฐานสด | branch [`evidence-live`](https://github.com/TP88x/cwn-id32-track-b/tree/evidence-live) |
 
 ## 🖥️ เปิดระบบโหมดจำลอง (ไม่ต้องใช้ GPU)

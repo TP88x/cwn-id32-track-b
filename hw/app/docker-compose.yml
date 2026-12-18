@@ -1,0 +1,89 @@
+# InvoiceFlow · แทร็ก B · โหมดจำลอง (DESIGN.md หัวข้อ 1 และ 11.1)
+name: invoiceflow
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: invoiceflow
+      POSTGRES_PASSWORD: invoiceflow-local
+      POSTGRES_DB: invoiceflow
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoiceflow -d invoiceflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32b-xp4xcb}
+      PORT: "8001"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32b-xp4xcb}
+      PORT: "8002"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    # เทมเพลตอยู่ที่ nginx/default.conf.template (ของบล็อก NGINX) · envsubst แทน ${AI_API_KEY}
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      NGINX_ENVSUBST_FILTER: ^AI_
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "3430:3430"
+    environment:
+      DATABASE_URL: postgres://invoiceflow:invoiceflow-local@db:5432/invoiceflow
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      AI_INSTANCE_ID: ${AI_INSTANCE_ID:-}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32b-xp4xcb}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
+      SESSION_SECRET: ${SESSION_SECRET:-dev-only-session-secret-change-me-0123456789}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      MOCK_UPSTREAM_HOSTS: mock-ai-0,mock-ai-1
+      MOCK_UPSTREAM_PORTS: "8001,8002"
+      PORT: "3430"
+    volumes:
+      # build-stamp อ่านรหัส commit จาก .git ของ repository (hw/app → ../../.git) แบบอ่านอย่างเดียว (DESIGN.md 8)
+      - ../..:/repo:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3430/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  dbdata:

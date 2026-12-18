@@ -1,0 +1,625 @@
+{
+ "run_id": "invoiceflow-32b-20261218-230455",
+ "mode": "run",
+ "goal": "สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb",
+ "created": "2026-12-18T23:04:56+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้\nรายละเอียดงาน: คัดลอก docker-compose.yml · .env.example · web/ (package.json tsconfig next.config Dockerfile config.ts db.ts) จากแทร็ก A แล้วปรับตาม DESIGN.md แทร็ก B หัวข้อ 1 2 11.1 11.2 · migration ตาม ER หัวข้อ 2 (ช่อง answer ของใบแจ้งหนี้ · conf_pct) · mock-ai-0/1 ฟังพอร์ต 8001/8002 · ห้ามเขียนกติกา หน้าเว็บ หรือ Dispatcher (เป็นของบล็อกอื่น) · docker-compose.yml ต้องมี `name: invoiceflow` (ของแทร็ก A คือ roadcount ห้ามซ้ำ เพราะใช้ docker ตัวเดียวกัน)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose config -q ผ่าน · มี service web db nginx mock-ai-0 mock-ai-1 · cd web && npm install && npx tsc --noEmit ผ่าน · STUDENT_TAG · ชื่อ project `invoiceflow` และพอร์ต mock เป็นของแทร็ก B\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ docker-compose.yml และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:05:04+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "B01 เสร็จแล้ว ผ่านเกณฑ์ทั้งสองข้อ: `docker compose config -q` ผ่าน และ `npm install && npx tsc --noEmit` ผ่านใน `web/` ไฟล์หลักคือ `/workspace/plans/invoiceflow-32b/app/docker-compose.yml` ซึ่งมี `name: invoiceflow`, service `web` `db` `nginx` `mock-ai-0` `mock-ai-1`, mock ฟังพอร์ต 8001/8002 และ `STUDENT_TAG=hw-32b-xp4xcb`\n\nนอกจากนั้นผมเขียนไฟล์เหล่านี้ใน `app/` (ไม่ได้รัน `docker compose up`):\n- `.env.example` (และ `.env` ที่คัดลอกจากมัน), `.gitignore`\n- `web/db/migrations/001_init.sql` ตาม ER หัวข้อ 2 มีคอลัมน์ `qid`, `answer` (jsonb) และ `attempts.latency_ms`/`upstream_status`\n- `web/` พร้อม `package.json` `package-lock.json` `tsconfig.json` `next.config.mjs` `Dockerfile` `next-env.d.ts` และ `src/lib/{config,db,migrate}.ts`\n- `mock-ai/Dockerfile` (ยังไม่มี `server.js`)",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B01.md",
+   "ended": "2026-12-18T23:09:33+07:00",
+   "duration_s": 269.4,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "best_of",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): system prompt ที่ใช้ทั้ง Baseline เทรน และ Serving\nรายละเอียดงาน: ตอบเนื้อหาไฟล์ทั้งไฟล์ในคำตอบ · อ้างโจทย์ข้อหัวข้อ 4 และร่างใน DESIGN.md แทร็ก B หัวข้อ 5.1 · ห้ามดูหรือปรับตาม split test\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/invoiceflow-32b/app/ai/prompt/system.txt — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ชนะลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): prompt ภาษาอังกฤษสั่งให้ตอบ JSON 1 ก้อน 7 ช่องเรียง invoice_no invoice_date seller client net vat gross · ช่องที่อ่านไม่ได้เป็น null · ยอดเงินคัดลอกตามที่พิมพ์ในใบ · ไม่มีข้อความอื่นนอก JSON · ไม่ขอให้โมเดลบอกความมั่นใจ · สั้นพอสำหรับ max_tokens 256\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "best_of",
+    "accounts": [
+     "cyolo",
+     "yolo"
+    ],
+    "judge": "cyolo",
+    "criteria": "prompt ภาษาอังกฤษสั่งให้ตอบ JSON 1 ก้อน 7 ช่องเรียง invoice_no invoice_date seller client net vat gross · ช่องที่อ่านไม่ได้เป็น null · ยอดเงินคัดลอกตามที่พิมพ์ในใบ · ไม่มีข้อความอื่นนอก JSON · ไม่ขอให้โมเดลบอกความมั่นใจ · สั้นพอสำหรับ max_tokens 256",
+    "judge_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-18T23:05:04+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "judge": {
+    "account": "cyolo1",
+    "verdict": {
+     "scores": {
+      "A": 9,
+      "B": 10
+     },
+     "best": "B",
+     "reason": "B explicitly limits the object to exactly seven ordered keys, specifies string values and unquoted nulls, and tells the model not to calculate or reformat amounts. It meets the output constraints while remaining short enough for max_tokens 256."
+    }
+   },
+   "value": "```text\nYou read invoice images. Return exactly one JSON object and nothing else: no markdown, no code fences, no explanation.\nThe object must have exactly these 7 keys in this order:\ninvoice_no, invoice_date, seller, client, net, vat, gross.\nCopy each value exactly as printed on the invoice, as a JSON string.\nnet, vat and gross are the summary totals (total net worth, total VAT, total gross worth). Copy them exactly as printed, including the $ sign, spaces and decimal comma, for example \"$ 8 825,67\". Do not calculate, convert or reformat any amount.\nUse null (without quotes) for any value you cannot read.\n```",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B08.md",
+   "ended": "2026-12-18T23:05:55+07:00",
+   "duration_s": 51.5,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B08"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): เตรียมข้อมูล + สคริปต์เทรน LoRA Qwen3-VL-2B\nรายละเอียดงาน: prepare_data.py: katanaml-org/invoices-donut-data-v1 ใช้เฉพาะ train 425 และ validation 50 (ห้าม test) · เป้าหมายคือ JSON 7 ช่องจาก ground_truth ตามรูปแบบใน prompt จาก {{file:B08}} · ย่อภาพด้วย image_size เดียวกับ Dispatcher · train.py: LoRA ด้วย peft · seed=SEED · bf16 บน L4 · หยุดเองก่อน 55 นาที · ใช้ GPU 1 ใบหรือ DDP 2 ใบตาม flag · บันทึก adapter + adapter.tar.gz · val ทุก epoch · ดูแนวคิดจาก lab3_qlora\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): python ai/train/prepare_data.py --limit 4 รันจบ · python ai/train/train.py --smoke --dry-run ตรวจ config และ dataset ได้โดยไม่ต้องมี GPU · เขียน split.json train-config.json (seed lora_rank epoch batch_size learning_rate image_size) train-log.csv (ts_utc ทุก step) val-log.csv curves.png model-card.json ตามรูปแบบใน README หัวข้อรูปแบบของไฟล์ผล\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B08}} (ผลของ B08: system prompt ที่ใช้ทั้ง Baseline เทรน และ Serving)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/train/train.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:05:56+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "xhigh",
+   "value": "I wrote `ai/train/train.py`, `prepare_data.py`, `common.py`, `requirements.txt`, `test_common.py` and `.gitignore`, and both done-criteria pass. `prepare_data.py --limit 4` exits 0, and `train.py --smoke --dry-run` exits 0 on plain Python with no GPU and no transformers/peft. Its output in `ai/train/.smoke/results/train/` covers split.json, train-config.json, train-log.csv, val-log.csv, curves.png and model-card.json, all in the README format.\n\n- **Dry-run stand-in:** because there is no model in dry-run, the training-loop part of `--dry-run` uses a tiny CPU model. That proves the file formats, not the training results, and the files are marked `dry_run: true`.\n- **Untested on GPU:** the real Qwen path only ran on CPU here (fp32, images shrunk to 448px, 2 rows), and it worked end to end. The bf16 run on L4, its speed and whether 4 epochs fit in 55 minutes have not been tested. The script stops itself before the budget either way.\n- **2-GPU path:** checked on CPU only (`--dry-run --gpus 2`); losses matched the 1-GPU run.\n- **Training rows:** 414 of 425 train rows are used. 11 have wrong labels: I checked two by eye (invoice_105, invoice_240) and the other nine fail the same automatic checks. They stay in split.json and are listed in train-config.json and DATA-CARD.md. All 50 validation labels are fine.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B09.md",
+   "ended": "2026-12-18T23:40:55+07:00",
+   "duration_s": 2099.0,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B02 (1 ใน 13 บล็อก): แปลงคำตอบ DC-1 + กติกา R1–R4 + G7 + BUG_MODE\nรายละเอียดงาน: web/src/lib/answer.ts แปลง raw.text (JSON 7 ช่อง) เป็น answer ตามโจทย์ข้อหัวข้อ 2 และ 4 และ DESIGN.md หัวข้อ 5.2 · conf_pct = floor(exp(ผลรวม logprob ของ token ในค่า gross)*100) ห้ามให้โมเดลพิมพ์ความมั่นใจ · rules.ts ตามโจทย์ข้อหัวข้อ 5 และ DESIGN.md หัวข้อ 7 · bugMode() จาก config.ts\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/web/src/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/rules.test.ts src/lib/answer.test.ts ผ่าน · ครบทุกค่าขอบ R1–R4 · TC-R1-4 · TC-PRI-1 · TC-PRI-2 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · เมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts · แปลง \"$ 192,81\"→19281 และ \"$ 8 825,67\"→882567 ด้วยเลขจำนวนเต็ม\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/rules.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "cd web && npx vitest run src/lib/rules.test.ts src/lib/answer.test.ts ผ่าน · ครบทุกค่าขอบ R1–R4 · TC-R1-4 · TC-PRI-1 · TC-PRI-2 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · เมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts · แปลง \"$ 192,81\"→19281 และ \"$ 8 825,67\"→882567 ด้วยเลขจำนวนเต็ม · ไฟล์ /workspace/plans/invoiceflow-32b/app/web/src/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "started": "2026-12-18T23:09:34+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "rounds": 1,
+   "value": "I wrote `web/src/lib/rules.ts` and `web/src/lib/answer.ts`, plus their tests `rules.test.ts` and `answer.test.ts`. All the done criteria pass: `npx vitest run src/lib/rules.test.ts src/lib/answer.test.ts` runs 96 tests and all pass, which covers:\n- Every R1–R4 boundary case, TC-R1-4, TC-PRI-1 and TC-PRI-2 when `BUG_MODE=0`.\n- With `BUG_MODE=1`, only TC-R1-2, TC-R3-2 and TC-G7-4 change, matching BUG-1/BUG-2 in BUGS-SECRET.md.\n- `\"$ 192,81\"`→19281 and `\"$ 8 825,67\"`→882567, computed with integers only.\n\n`npx tsc --noEmit` shows no errors in my files.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B02.md",
+   "ended": "2026-12-18T23:15:07+07:00",
+   "duration_s": 333.5,
+   "review": "APPROVED รอบ 1 โดย cyolo2"
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): รับชุดงาน G1 G2 G3 G6 + API ส่งชุด\nรายละเอียดงาน: เริ่มจาก admission.ts และ route ของแทร็ก A แล้วปรับตาม DESIGN.md แทร็ก B หัวข้อ 6.1 6.4 (ตัวแปร limit ที่ BUG_MODE เปลี่ยนใช้เฉพาะตอนตัดสินรับ · สูตร Retry-After ใช้ 200 เสมอ)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/web/src/lib/admission.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/admission.test.ts ผ่าน: ขนาดชุด 0/30/31 · 5 MB พอดีและเกิน · magic bytes · ด่วน 5/6 · P+n 199/200/201 กับ Retry-After=60 · BUG-3 ตาม BUGS-SECRET.md · route POST /api/batches\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/admission.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-18T23:09:34+07:00",
+   "account": "yolo3",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `web/src/lib/admission.ts`, `web/src/lib/admission.test.ts` และ `web/src/app/api/batches/route.ts` ใน `/workspace/plans/invoiceflow-32b/app/` แล้ว `npx vitest run src/lib/admission.test.ts` ผ่านทั้ง 37 เทสต์ ตรวจครบทุกข้อในเกณฑ์ ยกเว้นตัว route ที่ยังไม่ได้รันกับฐานข้อมูลจริง เพราะ `lib/auth.ts` ยังไม่มีในโฟลเดอร์นี้ และเทสต์ไม่ได้เรียก route โดยตรง",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B03.md",
+   "ended": "2026-12-18T23:10:17+07:00",
+   "duration_s": 43.1,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): mock-ai แบบ OpenAI-compatible + NGINX โหมดจำลอง\nรายละเอียดงาน: ตาม DESIGN.md แทร็ก B หัวข้อ 11.3 และหัวข้อ 5 (ไม่มี state · หน่วง MOCK_DELAY_MS) · NGINX ตาม DESIGN.md หัวข้อ 9.2 แต่ upstream เป็น mock-ai-0:8001 mock-ai-1:8002 · proxy_buffering off · log_format hw เดียวกับแทร็ก A\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/mock-ai/server.js (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock ตอบ /v1/chat/completions จาก X-Item-Name: n10000_v700_g10700_m0 ได้ยอด \"$ 107,00\" · m2 ทำให้ invoice_no และ invoice_date เป็น null · g0 ทำให้ gross เป็น null · logprobs ของ token ใน gross รวมเป็น ln(0.905) · poison 500 เสมอ · fail2 500 เมื่อ X-Attempt<=2 · nginx/nginx.conf ผ่าน nginx -t\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ mock-ai/server.js และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo2",
+   "started": "2026-12-18T23:09:34+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "เขียนแล้ว: [mock-ai/server.js](/workspace/plans/invoiceflow-32b/app/mock-ai/server.js) และ [nginx/default.conf.template](/workspace/plans/invoiceflow-32b/app/nginx/default.conf.template) เกณฑ์ mock ผ่าน และ `nginx -t` ผ่านเมื่อ upstream ทำงาน",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B05.md",
+   "ended": "2026-12-18T23:12:57+07:00",
+   "duration_s": 203.0,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): รายงานรายวัน CSV + /telemetry\nรายละเอียดงาน: เริ่มจาก report.ts และหน้า /report /telemetry ของแทร็ก A · เปลี่ยนเกณฑ์เป็น 80.0 และ unit เป็นแผนก ตาม DESIGN.md แทร็ก B\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/web/src/lib/report.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/report.test.ts ผ่าน: สีแดงเมื่อ < 80.0 ที่ 79.9/80.0/80.1 · NA เมื่อตัวหาร 0 · CSV คอลัมน์ date,unit,total,ok,warn,alert,invalid,error,ok_rate · /telemetry จับกลุ่ม GPU จากพอร์ต 8001/8002\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/report.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-18T23:09:34+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "กำลังปิดงาน B07: เขียนและทดสอบเสร็จแล้ว ผ่านครบ ไม่ต้องทำอะไรต่อ\n\nเขียน `/workspace/plans/invoiceflow-32b/app/web/src/lib/report.ts` และ `web/src/lib/report.test.ts` แล้ว `npx vitest run src/lib/report.test.ts` ผ่านครบ 10 เทสต์ (สีแดงเมื่อ < 80.0 ที่ 79.9/80.0/80.1 · NA เมื่อตัวหาร 0 · CSV ตามคอลัมน์ที่กำหนด · จับกลุ่ม GPU จากพอร์ต 8001/8002) · ยังไม่ได้รันกับฐานข้อมูลจริง ส่วนหน้า `/report` `/telemetry` และ API route ไม่ได้เขียนเพราะอยู่นอกขอบเขตบล็อกนี้",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B07.md",
+   "ended": "2026-12-18T23:10:17+07:00",
+   "duration_s": 42.7,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B05"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): Serving vLLM 2 replica + NGINX ฝั่ง GPU\nรายละเอียดงาน: ตาม README หัวข้อ 2 แทร็ก และ DESIGN.md แทร็ก B หัวข้อ 9.1 9.2 · --max-num-seqs 256 --gpu-memory-utilization 0.90 · API key อยู่ใน include ที่ไม่ commit · ดูแนวคิดจาก lab7_llm_serving_lb\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/ai/serve/start.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): start.sh เปิด vLLM 2 ตัว GPU 0 พอร์ต 8001 และ GPU 1 พอร์ต 8002 ด้วย --enable-lora --lora-modules invoiceflow-lora=<adapter> · baseline เรียกด้วยชื่อโมเดลตั้งต้น · ai/serve/nginx/nginx.conf nginx_c1.conf nginx_c2.conf ผ่าน nginx -t และใช้ log_format เดียวกับ B05 · healthcheck รอจนพร้อม\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/mock-ai/server.js (ผลของ B05: mock-ai แบบ OpenAI-compatible + NGINX โหมดจำลอง)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/serve/start.sh และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B05"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:12:58+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "B10 is done and meets all the completion criteria. I wrote `ai/serve/start.sh`, `ai/serve/nginx/nginx.conf`, `ai/serve/nginx/nginx_c1.conf`, `ai/serve/nginx/nginx_c2.conf` and `ai/serve/requirements.txt` (`vllm>=0.11.0`). All 3 nginx configs pass `nginx -t` (nginx:1.27) and use the same `log_format hw` as B05. The vLLM side was tested with a stub `vllm` and a real NGINX: health wait, 401/200, both upstreams, and failover from 8002 to 8001 all passed. Real vLLM on GPUs has not been run yet.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B10.md",
+   "ended": "2026-12-18T23:16:56+07:00",
+   "duration_s": 238.6,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B01",
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): หน้าเว็บ + ล็อกอิน + สิทธิ์ + แก้ผล ของใบแจ้งหนี้\nรายละเอียดงาน: เริ่มจากหน้าของแทร็ก A แล้วปรับข้อความ บทบาท แผนก และช่องข้อมูลตาม USER-STORIES.md และ DESIGN.md แทร็ก B หัวข้อ 8 และ 11 · data-testid ตรงทุกตัวอักษร\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/web/src/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกหน้าและทุก data-testid ใน DESIGN.md แทร็ก B หัวข้อ 11.4 มีครบ (ยกเว้น report และ telemetry) · หน้าผลแสดงค่าที่อ่านได้ทุกช่องและเหตุผลของสถานะ · เปิดภาพต้นฉบับได้ · npx tsc --noEmit ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/admission.ts (ผลของ B03: รับชุดงาน G1 G2 G3 G6 + API ส่งชุด)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/app/results/page.tsx และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-18T23:10:17+07:00",
+   "account": "yolo3",
+   "model": "opus",
+   "effort": "high",
+   "value": "B06 เสร็จและผ่านเกณฑ์ครบ: เขียน `web/src/app/results/page.tsx` พร้อม `/` `/login` `/submit` `layout.tsx` · `components/{ResultsView,SubmitForm,LoginForm,LogoutButton,NavBar,BuildStamp}.tsx` · `lib/auth.ts` · `lib/results.ts` (+ `results.test.ts`) · `api/auth/{login,logout,me}` · `api/results` · `api/results/[id]` · `/image` · `/override` · มี data-testid ครบทุกตัวในหัวข้อ 11.4 (ยกเว้น report/telemetry) · หน้าผลแสดงค่าที่อ่านได้ 7 ช่อง D conf_pct และเหตุผลของสถานะ · เปิดภาพต้นฉบับได้\n\nผลตรวจ: `npx tsc --noEmit` ผ่าน · `vitest results.test.ts` ผ่าน 9/9 · `next build` ผ่าน · smoke test กับ Postgres ชั่วคราวผ่าน (ปิด container และลบ `.next` แล้ว) ดังนี้:\n- ล็อกอินได้ 4 บัญชี รหัสผิดได้ 401\n- `staff2` ไม่เห็นแถวของ U1\n- `admin1` และ `reviewer1` ที่เปิดหน้าที่ไม่มีสิทธิ์ถูกพากลับ `/login`\n- ขอภาพ: `staff1`/`reviewer1` ได้ 200 · `staff2`/`admin1` ได้ 403\n- แก้ผล: `staff1`/`admin1` ได้ 403 · เหตุผล 9 ตัวอักษรได้ 400 · 10 ตัวอักษรได้ 200 และ `data-original-status` ยังเป็นสถานะเดิม",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B06.md",
+   "ended": "2026-12-18T23:22:24+07:00",
+   "duration_s": 726.6,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01",
+     "B02"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): Outbox + Dispatcher G4 G5 ด้วย chat completions\nรายละเอียดงาน: เริ่มจาก dispatcher.ts ของแทร็ก A แล้วเปลี่ยน API contract เป็น OpenAI-compatible ตาม DESIGN.md แทร็ก B หัวข้อ 5 และ 6.2 6.3 · system prompt อ่านจากไฟล์ ai/prompt/system.txt (ถ้ายังไม่มี ใช้ร่างใน DESIGN.md หัวข้อ 5.1) · DISPATCH_CONCURRENCY ค่าเริ่มต้น 8 · API ทดสอบ /api/test/reset และ /api/test/dispatcher\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/web/src/lib/dispatcher.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลครั้งที่ 3 · poison เป็น ERROR attempts=3 · JSON แปลงไม่ได้เป็น ERROR · body ไป POST /v1/chat/completions ตรง DESIGN.md หัวข้อ 5 (logprobs · temperature 0 · max_tokens 256 · ภาพย่อด้านยาว 1280 JPEG q90)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์จากแกนกลางของแทร็ก A + schema ของใบแจ้งหนี้)\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/rules.ts (ผลของ B02: แปลงคำตอบ DC-1 + กติกา R1–R4 + G7 + BUG_MODE)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/dispatcher.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลครั้งที่ 3 · poison เป็น ERROR attempts=3 · JSON แปลงไม่ได้เป็น ERROR · body ไป POST /v1/chat/completions ตรง DESIGN.md หัวข้อ 5 (logprobs · temperature 0 · max_tokens 256 · ภาพย่อด้านยาว 1280 JPEG q90) · ไฟล์ /workspace/plans/invoiceflow-32b/app/web/src/lib/dispatcher.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 4,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B02"
+   ],
+   "started": "2026-12-18T23:15:07+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 1,
+   "value": "I wrote `web/src/lib/dispatcher.ts`, its test `web/src/lib/dispatcher.test.ts`, and the two test routes `web/src/app/api/test/reset/route.ts` and `web/src/app/api/test/dispatcher/route.ts`. `npx vitest run src/lib/dispatcher.test.ts` passes every done criterion. It ran 33 tests with 2 skipped; those 2 need a real PostgreSQL, and when I pointed them at a temporary postgres:16 container (since removed) with 8 workers, all 35 passed. The criteria covered: 4:1 order for V9, X-Attempt 1–3, fail2 succeeding on attempt 3, poison ending as ERROR with attempts=3, unparseable JSON ending as ERROR, and the body checks (logprobs, temperature 0, max_tokens 256, long side 1280, JPEG q90).",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B04.md",
+   "ended": "2026-12-18T23:27:08+07:00",
+   "duration_s": 720.2,
+   "review": "APPROVED รอบ 1 โดย cyolo2"
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B10"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดคุณภาพบนชุดวัดผลลับ + validation\nรายละเอียดงาน: ตาม README หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ · schema ของ predictions.jsonl · ค่าที่ได้จาก nonce · ห้ามส่งภาพชุดวัดผลลับออกนอกเครื่องที่เช่า · ใช้ prompt image_size temperature 0 max_tokens 256 ชุดเดียวกับ Dispatcher · เขียนลง ~/hw/results/quality และ val_predictions.jsonl ลง ~/hw/results/train\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/ai/eval/eval_quality.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): eval_quality.py ส่งทุกใบตาม ORDER ผ่าน NGINX ทั้ง baseline และ trained เขียน predictions.jsonl ตาม schema แทร็ก B (raw.text logprobs answer) · metrics.py คำนวณ acc_invoice_no acc_invoice_date acc_gross acc_all ได้ตรงตัวอย่างในโจทย์ข้อหัวข้อ 6 (80.0 80.0 80.0 40.0) · answer คำนวณซ้ำจาก raw ได้ด้วยฟังก์ชันแปลงเดียวกับเว็บ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/ai/serve/start.sh (ผลของ B10: Serving vLLM 2 replica + NGINX ฝั่ง GPU)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/eval/eval_quality.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-18T23:16:57+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `ai/eval/eval_quality.py`, plus `ai/eval/metrics.py`, `ai/eval/test_eval.py` and `ai/eval/requirements.txt` in the same folder. All the completion criteria pass in offline tests, but the script has not yet run against the real NGINX/vLLM on the rented machine.\n\n- **Sending and output:** `eval_quality.py` runs Baseline first, then the trained model, sending every item in `ORDER` through `127.0.0.1:8080` with 4 requests in flight. It sends 1 request per item and never retries. Outputs go to `~/hw/results/quality/{baseline_,}predictions.jsonl` and `~/hw/results/train/val_predictions.jsonl`, using the track B schema (`raw.text`, `logprobs`, `completion_tokens`).\n- **Metrics:** `metrics.py` reproduces the problem's section 6 example exactly: 80.0, 80.0, 80.0, 40.0.\n- **answer matches the web:** the conversion is a direct port of `web/src/lib/answer.ts`. I fed 600 random replies through both the Python code and the real `answer.ts` (via Node) and the results were identical.\n- **End-to-end test:** against a fake NGINX on loopback, `val`, `hidden` and `check` all pass. A run on existing output is refused, and a URL that isn't loopback is rejected.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B11.md",
+   "ended": "2026-12-18T23:22:53+07:00",
+   "duration_s": 356.6,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B10"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): ยิงโหลด 3 แบบ + Failover + summary (streaming TTFT)\nรายละเอียดงาน: เริ่มจาก loadgen ของแทร็ก A แล้วเปลี่ยนเป็น streaming chat completions · request_id ตรงกับ nginx_access.log 1:1 · ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len] · เขียนลง ~/hw/results/serving\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): loadgen.py ยิงแบบ stream ทั้ง 3 แบบตาม README หัวข้อ การวัด Serving บันทึก ttft_ms และ speed_tps ต่อคำขอลง loadgen_raw.jsonl · summarize.py คำนวณ p95 ttft p5 speed error ความจุลง summary.json · failover.py บันทึก failover_timeline.json · ทดสอบกับ mock ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/ai/serve/start.sh (ผลของ B10: Serving vLLM 2 replica + NGINX ฝั่ง GPU)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/loadgen/loadgen.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:16:57+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "xhigh",
+   "value": "B12 เสร็จและผ่านเกณฑ์ ไฟล์ที่เขียนอยู่ใน `/workspace/plans/invoiceflow-32b/app/ai/loadgen/` คือ `loadgen.py`, `summarize.py`, `failover.py`, `mock_vllm.js`, `test_loadgen.py`, `mock_e2e.sh` และ `requirements.txt` ผลทดสอบ: unit test ผ่าน 29/29 และ `mock_e2e.sh` จบด้วย `RESULT PASS` (exit 0) ซึ่งรันกับ NGINX จริงใช้ config ของ B10 ไม่แก้ และใช้ mock ที่สตรีมได้ ผลที่ได้:\n- **loadgen (3 แบบ):** request_id ตรงกับ `nginx_access.log` 1:1 ครบ 17,538 คำขอ และทุกผู้ใช้ส่งตามกฎ ORDER[(u+j)%len]\n- **summarize:** ความจุออกมาตามที่ตั้ง mock ไว้ คือ c1 = 8, c2 = 128, c3 = 256\n- **failover:** error ใน 3 ช่วงเป็น 0/48/0 สตรีม 48 ตัวที่ถูกตัดตอนหยุด 8002 นับเป็น `stream_broken` ในช่วง [30,40) และ `failover_timeline.json` มีครบทุกช่อง\n\nข้อควรรู้: mock-ai ของ B05 สตรีมไม่ได้ จึงเขียน `mock_vllm.js` ไว้ทดสอบ loadgen อย่างเดียว ส่วน e2e ย่อเวลาต่อขั้นลง (2 วิ + 4 วิ และ failover ×0.2) แต่ใช้ขั้น N และ SLO ตามโจทย์ ยังไม่ได้รันกับ vLLM บน GPU จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B12.md",
+   "ended": "2026-12-18T23:40:20+07:00",
+   "duration_s": 1403.0,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B02",
+     "B03",
+     "B04",
+     "B05",
+     "B06",
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow-32b/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · เลขผู้สอบ 32 · STUDENT_TAG=hw-32b-xp4xcb · SEED=3764752060 · nonce xp4xcbpv3r5m) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/b/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/03_invoiceflow.md ชนะทุกอย่างถ้าขัดกัน · โค้ดส่วนกลาง (ล็อกอิน · Outbox · Dispatcher G1–G12 · NGINX · รายงาน · /telemetry) ให้เริ่มจากระบบแทร็ก A ที่ทำเสร็จแล้วใน /workspace/plans/roadcount-32a/app/ (อ่านอย่างเดียว · คัดลอกมาแล้วปรับให้ตรง DESIGN ของแทร็ก B) · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab2_vlm · lab3_qlora · lab7_llm_serving_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (transformers · peft · vLLM) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref และใน /workspace/plans/roadcount-32a · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32b-xp4xcb\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบ + ทดสอบ V1–V17 แบบอัตโนมัติ\nรายละเอียดงาน: บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · ใช้ docker ใน container · ตรวจตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 5 · ทำให้ npx tsc --noEmit และ npx vitest run ผ่านทั้งหมด\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow-32b/app/INTEGRATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow-32b/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up -d --build แล้ว /api/health ตอบ 200 · scripts/smoke.sh ตรวจ V1 V2-V5 V6-V16 ผ่านกับ BUG_MODE=0 และพบไม่ผ่าน ≥ 3 กติกาเมื่อ BUG_MODE=1 · INTEGRATION.md บันทึกผลทุกข้อและสิ่งที่แก้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/rules.ts (ผลของ B02: แปลงคำตอบ DC-1 + กติกา R1–R4 + G7 + BUG_MODE)\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/admission.ts (ผลของ B03: รับชุดงาน G1 G2 G3 G6 + API ส่งชุด)\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/dispatcher.ts (ผลของ B04: Outbox + Dispatcher G4 G5 ด้วย chat completions)\n- /workspace/plans/invoiceflow-32b/app/mock-ai/server.js (ผลของ B05: mock-ai แบบ OpenAI-compatible + NGINX โหมดจำลอง)\n- /workspace/plans/invoiceflow-32b/app/web/src/app/results/page.tsx (ผลของ B06: หน้าเว็บ + ล็อกอิน + สิทธิ์ + แก้ผล ของใบแจ้งหนี้)\n- /workspace/plans/invoiceflow-32b/app/web/src/lib/report.ts (ผลของ B07: รายงานรายวัน CSV + /telemetry)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-18T23:27:08+07:00",
+   "account": "yolo3",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/invoiceflow-32b/app/INTEGRATION.md` plus `scripts/smoke.sh` and `scripts/smoke.mjs`, and every done criterion passes. A clean `docker compose up -d --build` gives `/api/health` 200, the smoke test passes 16/16 for V1–V16 with BUG_MODE=0, and with BUG_MODE=1 rules R1, R3 and G6 fail (V17 needs ≥3). `npx tsc --noEmit` passes, and `npx vitest run` passes 185 tests with 2 skipped (they need a real PostgreSQL via `TEST_DATABASE_URL`). The stack is left running with BUG_MODE=0.\n\n- `report.ts`: `data-count` now counts every HTTP reply from an upstream, and a non-200 reply marks it `down` (DESIGN 8).\n- `config.ts`: `bugMode()` is on only when `AI_MODE=mock`.\n- `web/.dockerignore`: added so the host's `node_modules` doesn't overwrite the image's.\n- compose: web now mounts `../..:/repo:ro`, so `build-stamp` can read the commit from the submitted repo's `.git`. In this workspace there is no `.git`, so it shows `dev`.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-32b-20261218-230455/out/B13.md",
+   "ended": "2026-12-18T23:43:38+07:00",
+   "duration_s": 990.3,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T21:35:20+07:00",
+    "primary": {
+     "used_percent": 46.0,
+     "window_minutes": 1440,
+     "resets": "2026-12-19 20:56"
+    },
+    "session_pct": 46,
+    "week_pct": 46,
+    "plan": "free"
+   }
+  },
+  "cyolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T21:35:26+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 21:35"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   }
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.8s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-18T23:04:56+07:00",
+    "source": "/usage",
+    "session_pct": 35,
+    "session_resets": "",
+    "week_pct": 4,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 95% ≥ เกณฑ์ 80%"
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.9s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-18T23:04:58+07:00",
+    "source": "/usage",
+    "session_pct": 60,
+    "session_resets": "",
+    "week_pct": 15,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 85% ≥ เกณฑ์ 80%"
+  },
+  "yolo3": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.1s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo3",
+    "as_of": "2026-12-18T23:05:01+07:00",
+    "source": "/usage",
+    "session_pct": 55,
+    "session_resets": "",
+    "week_pct": 38,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 87% ≥ เกณฑ์ 80%"
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo2",
+   "reason": "โควตา 85% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-18T23:22:53+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "account": "yolo1",
+   "reason": "โควตา 95% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-18T23:40:20+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "account": "yolo3",
+   "reason": "โควตา 87% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-18T23:43:38+07:00",
+   "event": "worker_stop"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "cyolo2",
+  "yolo1",
+  "yolo2",
+  "yolo3"
+ ]
+}

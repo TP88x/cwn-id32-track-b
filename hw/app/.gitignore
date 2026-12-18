@@ -1,0 +1,10 @@
+.env
+node_modules/
+.next/
+hidden_eval/
+*.pt
+storage-state*.json
+logs/*
+!logs/.gitkeep
+web/tsconfig.tsbuildinfo
+__pycache__/
