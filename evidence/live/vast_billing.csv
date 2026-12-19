@@ -1,0 +1,13 @@
+Object ID,Description,Environment,Interval Start,Resource,Cost
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T05:00:00,Network Egress,0.00231947
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T05:00:00,L4,0.35931136
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T05:00:00,Memory,0.09322673
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T05:00:00,CPU,0.13780076
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T06:00:00,Network Egress,0.00037760
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T06:00:00,L4,1.48000019
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T06:00:00,Memory,0.38400005
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T06:00:00,CPU,0.56760007
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T07:00:00,Network Egress,0.00022549
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T07:00:00,L4,0.19239984
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T07:00:00,Memory,0.04991996
+ap-O5QUdqgA7kTtLUTFDeIvtw,hw-32b-xp4xcb,main,2026-12-19T07:00:00,CPU,0.07378794
