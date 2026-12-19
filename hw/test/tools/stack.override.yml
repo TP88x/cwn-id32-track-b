@@ -1,0 +1,4 @@
+services:
+  web:
+    ports: !override
+      - "3432:3430"

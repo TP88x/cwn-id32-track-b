@@ -1,0 +1,54 @@
+npm notice run app@1.0.0 npx
+npm notice run 'playwright' test -c test/e2e/playwright.config.ts sys.spec.ts
+
+Running 11 tests using 1 worker
+
+RES-1 amounts shown: 9 345,79,654,21
+  ✓   1 [chromium] › test/e2e/sys.spec.ts:21:3 › RES › TC-RES-1 แอตทริบิวต์ result-row ครบ + ค่าที่อ่าน (6.2s)
+  ✓   2 [chromium] › test/e2e/sys.spec.ts:67:3 › RES › TC-RES-2 /results ≥ 300 แถวหน้าเดียว ใหม่อยู่บน (1.2m)
+  ✘   3 [chromium] › test/e2e/sys.spec.ts:105:3 › RES › TC-RES-3 ภาพต้นฉบับตามสิทธิ์ (US-23) (1.6m)
+  -   4 [chromium] › test/e2e/sys.spec.ts:136:3 › SYS › TC-SYS-1 /api/health
+  -   5 [chromium] › test/e2e/sys.spec.ts:151:3 › SYS › TC-SYS-2 ล็อกอิน 4 บัญชี · รหัสผิดเข้าไม่ได้
+  -   6 [chromium] › test/e2e/sys.spec.ts:176:3 › SYS › TC-SYS-5 build-stamp ทุกหน้า
+  -   7 [chromium] › test/e2e/sys.spec.ts:200:3 › SYS › TC-SYS-6 ออกจากระบบ
+  -   8 [chromium] › test/e2e/sys.spec.ts:221:3 › SYS › TC-SYS-8 API ทดสอบต้องมี key · reset ตั้ง seq ใหม่
+  -   9 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-1 สคริปต์เทรน (FR-22 · NFR-10)
+  -  10 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-2 สคริปต์วัดผล (FR-23 · NFR-04)
+  -  11 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-3 loadgen และ Failover (FR-21 · FR-24)
+
+
+  1) [chromium] › test/e2e/sys.spec.ts:105:3 › RES › TC-RES-3 ภาพต้นฉบับตามสิทธิ์ (US-23) ──────────
+
+    Test timeout of 90000ms exceeded.
+
+    Error: page.setContent: Target page, context or browser has been closed
+    Call log:
+      - setting frame content, waiting until "load"
+
+
+       at helpers.ts:318
+
+      316 |   const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
+      317 |   const color = ok === undefined ? '#263238' : ok ? '#1b5e20' : '#b71c1c';
+    > 318 |   await page.setContent(`<!doctype html><meta charset="utf-8"><body style="font:15px system-ui,sans-serif;margin:16px">
+          |              ^
+      319 |     <h2 style="background:${color};color:#fff;padding:8px">${esc(title)}</h2>
+      320 |     <table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) =>
+      321 |       `<tr><th style="text-align:left;border:1px solid #ccc;padding:4px;width:30%">${esc(k)}</th><td style="border:1px solid #ccc;padding:4px;font-family:monospace;white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>
+        at evidenceCard (/workspace/plans/test-32b/app/test/e2e/helpers.ts:318:14)
+        at /workspace/plans/test-32b/app/test/e2e/sys.spec.ts:124:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/t11/pw2/sys-RES-TC-RES-3-ภาพต้นฉบับตามสิทธิ์-US-23--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../../tmp/t11/pw2/sys-RES-TC-RES-3-ภาพต้นฉบับตามสิทธิ์-US-23--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/t11/pw2/sys-RES-TC-RES-3-ภาพต้นฉบับตามสิทธิ์-US-23--chromium/error-context.md
+
+  1 failed
+    [chromium] › test/e2e/sys.spec.ts:105:3 › RES › TC-RES-3 ภาพต้นฉบับตามสิทธิ์ (US-23) ───────────
+  8 did not run
+  2 passed (2.9m)

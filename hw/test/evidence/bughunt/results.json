@@ -1,0 +1,3867 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/test-32b/app/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "test/e2e/playwright.config.ts",
+      "rules.spec.ts",
+      "dispatcher.spec.ts",
+      "ops.spec.ts",
+      "-g",
+      "TC-(R|PRI|MOCK|G)[0-9]*"
+    ],
+    "configFile": "/workspace/plans/test-32b/app/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/test-32b/app/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/t11/pw4",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/test-32b/app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/t11/pw4",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/test-32b/app/test/e2e",
+        "snapshotDir": "/workspace/plans/test-32b/app/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3432",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 10000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "args": [
+              "--no-sandbox"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/t11/pw4/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dispatcher.spec.ts",
+      "file": "dispatcher.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "รับชุด G1 · G2 · G3",
+          "file": "dispatcher.spec.ts",
+          "line": 43,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 G1 ชุดว่าง 0 ไฟล์ (API + UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6891,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:05:37.085Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--9d49f-1-G1-ชุดว่าง-0-ไฟล์-API-UI--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-1ebe1afa090c5e1ca066",
+              "file": "dispatcher.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-2 G1 ขอบล่าง 1 ไฟล์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:05:44.465Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G1-2-G1-ขอบล่าง-1-ไฟล์-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-bee2f9c6034a2c6fd49b",
+              "file": "dispatcher.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-3 G1 ต่ำกว่าเส้น 29 ไฟล์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4435,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:05:49.127Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--c95ba-G1-3-G1-ต่ำกว่าเส้น-29-ไฟล์-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-2de81752012937bca9f6",
+              "file": "dispatcher.spec.ts",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-4 G1 เท่ากับเส้น 30 ไฟล์ + เสร็จใน 60 วินาที",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:05:53.567Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--a4be9-น-30-ไฟล์-เสร็จใน-60-วินาที-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-1847e84c598add9029ad",
+              "file": "dispatcher.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-5 G1 สูงกว่าเส้น 31 ไฟล์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6118,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:05:59.173Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--81a58-G1-5-G1-สูงกว่าเส้น-31-ไฟล์-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-570bc7667c3ec13ef9d4",
+              "file": "dispatcher.spec.ts",
+              "line": 162,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-1 G2 ต่ำกว่าเส้น 5,242,879 ไบต์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4044,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:05.298Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--74ee9--ต่ำกว่าเส้น-5-242-879-ไบต์-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-2e63589a7e2a1b31e857",
+              "file": "dispatcher.spec.ts",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-2 G2 เท่ากับเส้น 5,242,880 ไบต์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:09.346Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--f519e--เท่ากับเส้น-5-242-880-ไบต์-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-4d945a8ed51eced927c5",
+              "file": "dispatcher.spec.ts",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-3 G2 สูงกว่าเส้น 5,242,881 ไบต์ ปนไฟล์ปกติ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5471,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:13.633Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--d9600-น-5-242-881-ไบต์-ปนไฟล์ปกติ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-bd4f991402762c255828",
+              "file": "dispatcher.spec.ts",
+              "line": 174,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-4 G2 ชนิด PNG",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4140,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:19.108Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G2-4-G2-ชนิด-PNG-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-b152622052b021ea100e",
+              "file": "dispatcher.spec.ts",
+              "line": 178,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-5 G2 GIF ปนในชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5427,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:23.254Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G2-5-G2-GIF-ปนในชุด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-94b3e6ce8b58716d9d77",
+              "file": "dispatcher.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-6 G2 PDF (API)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:28.686Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G2-6-G2-PDF-API--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-b4ac47f5c11224818667",
+              "file": "dispatcher.spec.ts",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-7 G2 ตรวจ magic bytes ไม่ใช่นามสกุล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4897,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:32.419Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--36834-จ-magic-bytes-ไม่ใช่นามสกุล-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-8953802f36b00ae74e34",
+              "file": "dispatcher.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-1 G3 ต่ำกว่าเส้น ด่วน 4",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3887,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:37.320Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G3-1-G3-ต่ำกว่าเส้น-ด่วน-4-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-4eb2f9304634978cc985",
+              "file": "dispatcher.spec.ts",
+              "line": 206,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-2 G3 เท่ากับเส้น ด่วน 5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:41.212Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G3-2-G3-เท่ากับเส้น-ด่วน-5-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-26d763e16f529f95d103",
+              "file": "dispatcher.spec.ts",
+              "line": 210,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-3 G3 สูงกว่าเส้น ด่วน 6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:45.452Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2-·-G3-TC-G3-3-G3-สูงกว่าเส้น-ด่วน-6-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-3bbdc2edd14b2036fa66",
+              "file": "dispatcher.spec.ts",
+              "line": 214,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-4 ชุดปกติ 6 ไม่ถูกจำกัดด้วย G3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4224,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:50.847Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-รับชุด-G1-·-G2--9e668-ุดปกติ-6-ไม่ถูกจำกัดด้วย-G3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-1c3ddae19f42e7250267",
+              "file": "dispatcher.spec.ts",
+              "line": 218,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Dispatcher G4 · G5",
+          "file": "dispatcher.spec.ts",
+          "line": 224,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G4-1 G4 มีปกติรอ ด่วนติดกันไม่เกิน 4 (4:1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6308,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:06:55.076Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-f6c7a-รอ-ด่วนติดกันไม่เกิน-4-4-1--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-138aecf840e1f4f2ff31",
+              "file": "dispatcher.spec.ts",
+              "line": 246,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-2 G4 ไม่มีปกติรอ ด่วนติดกันได้ไม่จำกัด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4728,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:01.389Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-68109-กติรอ-ด่วนติดกันได้ไม่จำกัด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-bbcd0afea2968350f292",
+              "file": "dispatcher.spec.ts",
+              "line": 278,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-1 G5 ล้มเหลว 2 ครั้ง ครั้งที่ 3 สำเร็จ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5526,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:06.123Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-7ea28-ว-2-ครั้ง-ครั้งที่-3-สำเร็จ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-761b4bab554f62859e41",
+              "file": "dispatcher.spec.ts",
+              "line": 314,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-2 G5 ล้มเหลว 3 ครั้ง ERROR ไม่มีครั้งที่ 4",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7825,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:11.654Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-bc2b5-ครั้ง-ERROR-ไม่มีครั้งที่-4-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-81450db74adeeb30cb96",
+              "file": "dispatcher.spec.ts",
+              "line": 330,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-3 G5 รายการอื่นในชุดไม่ได้รับผลกระทบ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2974,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:19.481Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-dc87c-ารอื่นในชุดไม่ได้รับผลกระทบ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-7b506e8d2a284ed39ab2",
+              "file": "dispatcher.spec.ts",
+              "line": 349,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-4 G5 ผู้ส่งส่งรายการ ERROR ใหม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5967,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:22.459Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-Dispatcher-G4-·-f2df7-้ส่งส่งรายการ-ERROR-ใหม่ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-ab9b145bef8e3910316a",
+              "file": "dispatcher.spec.ts",
+              "line": 359,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "เพดาน 429 G6",
+          "file": "dispatcher.spec.ts",
+          "line": 394,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G6-1 G6 P + n = 199 รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:28.431Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-G6-1-G6-P-n-199-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-308e73edec43e69e2ee2",
+              "file": "dispatcher.spec.ts",
+              "line": 418,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-2 G6 P + n = 200 รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5708,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:37.360Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-G6-2-G6-P-n-200-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-ef209a8aa60ce6e4b5ba",
+              "file": "dispatcher.spec.ts",
+              "line": 436,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-3 G6 P + n = 201 ได้ 429 Retry-After 60",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5065,
+                      "error": {
+                        "message": "Error: {\"batch_id\":\"27b3359a-c92b-43be-ae5a-5566d0c72083\",\"n\":1}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                        "stack": "Error: {\"batch_id\":\"27b3359a-c92b-43be-ae5a-5566d0c72083\",\"n\":1}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at /workspace/plans/test-32b/app/test/e2e/dispatcher.spec.ts:461:39",
+                        "location": {
+                          "file": "/workspace/plans/test-32b/app/test/e2e/dispatcher.spec.ts",
+                          "column": 39,
+                          "line": 461
+                        },
+                        "snippet": "  459 |     await hold(page, 2500);\n  460 |     expect(res, 'POST /api/batches sent').not.toBeNull();\n> 461 |     expect(res!.status, bodyStr(res)).toBe(429);\n      |                                       ^\n  462 |     expect(ra(res), 'Retry-After').toBe('60');\n  463 |     expect(err, 'submit-error visible').not.toBe('');\n  464 |     expect(cnt, 'P-COUNT(q201)').toBe(0);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/dispatcher.spec.ts",
+                            "column": 39,
+                            "line": 461
+                          },
+                          "message": "Error: {\"batch_id\":\"27b3359a-c92b-43be-ae5a-5566d0c72083\",\"n\":1}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  459 |     await hold(page, 2500);\n  460 |     expect(res, 'POST /api/batches sent').not.toBeNull();\n> 461 |     expect(res!.status, bodyStr(res)).toBe(429);\n      |                                       ^\n  462 |     expect(ra(res), 'Retry-After').toBe('60');\n  463 |     expect(err, 'submit-error visible').not.toBe('');\n  464 |     expect(cnt, 'P-COUNT(q201)').toBe(0);\n    at /workspace/plans/test-32b/app/test/e2e/dispatcher.spec.ts:461:39"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:43.072Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-82adb--201-ได้-429-Retry-After-60-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-82adb--201-ได้-429-Retry-After-60-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-82adb--201-ได้-429-Retry-After-60-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/dispatcher.spec.ts",
+                        "column": 39,
+                        "line": 461
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-f27ede8df9b6034ad60e",
+              "file": "dispatcher.spec.ts",
+              "line": 451,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-4 G6 Retry-After ที่ P + n = 208",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11003,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:07:52.828Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-G6-4-G6-Retry-After-ที่-P-n-208-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-5e63e3074ca187830c5e",
+              "file": "dispatcher.spec.ts",
+              "line": 467,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-5 G6 Retry-After ที่ P + n = 209",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:04.191Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-G6-5-G6-Retry-After-ที่-P-n-209-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-6bcd6d3d8a081ab0977e",
+              "file": "dispatcher.spec.ts",
+              "line": 472,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-6 G6 Retry-After ที่ P + n = 217 ข้ามหน่วยงาน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5289,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:09.507Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-14fab-er-ที่-P-n-217-ข้ามหน่วยงาน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-6cd5efb1234fdd47409c",
+              "file": "dispatcher.spec.ts",
+              "line": 477,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ + คิวระบาย",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15762,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:14.801Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/dispatcher-เพดาน-429-G6-TC-f29b9-นับและไม่ถูกปฏิเสธ-คิวระบาย-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75fe437a91623c53596b-e104ae519ca548617b24",
+              "file": "dispatcher.spec.ts",
+              "line": 482,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ops.spec.ts",
+      "file": "ops.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G8 override",
+          "file": "ops.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G8-1 เหตุผล 9 ตัวอักษร → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:30.659Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-1-เหตุผล-9-ตัวอักษร-→-ปฏิเสธ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-ee04dc43ff6d55e1aa01",
+              "file": "ops.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-2 เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2830,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:37.229Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-2-เห-c8e2e-อักษร-→-รับ-·-เก็บสถานะเดิม-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-3f21a25e60e8e964709c",
+              "file": "ops.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-3 เหตุผล 11 ตัวอักษร → รับ · แก้ซ้ำ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2970,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:40.066Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-3-เหตุผล-11-ตัวอักษร-→-รับ-·-แก้ซ้ำ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-8760a687e37ab87e2ef6",
+              "file": "ops.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-4 ตัดช่องว่างหัวท้ายก่อนนับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4638,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:43.044Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-4-ตัดช่องว่างหัวท้ายก่อนนับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-e782a53318b779f94b0f",
+              "file": "ops.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-5 ผู้ส่งงานแก้ผลไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3923,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:47.689Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-5-ผู้ส่งงานแก้ผลไม่ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-6a56c7c741fd17cc5b73",
+              "file": "ops.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-6 ผู้ดูแลระบบแก้ผลไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:51.615Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-6-ผู้ดูแลระบบแก้ผลไม่ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-88f54e9b04b6f0da53c7",
+              "file": "ops.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-7 ประวัติการแก้ครบ · ตัวเลือกสถานะจำกัด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3763,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:54.214Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-7-ปร-3716b-แก้ครบ-·-ตัวเลือกสถานะจำกัด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-9ea4bbecf595af66dcfb",
+              "file": "ops.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-8 แก้รายการ ERROR ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:08:57.983Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G8-override-TC-G8-8-แก้รายการ-ERROR-ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-5250d0d9602f201ff3e2",
+              "file": "ops.spec.ts",
+              "line": 147,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G9/G10 รายงาน",
+          "file": "ops.spec.ts",
+          "line": 173,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G10-1 G10 ต่ำกว่าเกณฑ์ 0.1 → แดง (staff1 134 รายการ · staff2 5 รายการ วันเดียวกันกับ G10-2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13619,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:00.533Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-1-9de8b-ายการ-วันเดียวกันกับ-G10-2--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-07446a66908b1e3080d6",
+              "file": "ops.spec.ts",
+              "line": 174,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-2 G10 เท่ากับเกณฑ์ → ไม่แดง (ต่อจาก G10-1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:14.159Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-2-14660-กณฑ์-→-ไม่แดง-ต่อจาก-G10-1--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-c2b50ef58cdf7a423244",
+              "file": "ops.spec.ts",
+              "line": 193,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-3 G10 สูงกว่าเกณฑ์ 0.1 → ไม่แดง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13605,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:16.560Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-3-G10-สูงกว่าเกณฑ์-0-1-→-ไม่แดง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-7b4a8dc04f390aab9196",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-4 ชุดเร็ว 75.0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4860,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:30.170Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-4-ชุดเร็ว-75-0-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-d919aed4c0036bf75f58",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-5 ชุดเร็ว 80.0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5116,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:35.036Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-5-ชุดเร็ว-80-0-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-6abea443523fcdcc047d",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-6 ชุดเร็ว 83.3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5101,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:40.158Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G10-6-ชุดเร็ว-83-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-89219bbf5650b4f5c4fb",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-5 G9 ปัดครึ่งขึ้น 6.25 → 6.3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5916,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:45.269Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G9-5-G9-ปัดครึ่งขึ้น-6-25-→-6-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-b5d781085154feeae636",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-6 G9 ทศนิยมไม่รู้จบ 66.7",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4345,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:51.191Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G9-6-G9-ทศนิยมไม่รู้จบ-66-7-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-45141e87b3ae70cb914f",
+              "file": "ops.spec.ts",
+              "line": 204,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-1 G9 ไม่นับ INVALID ERROR ในตัวหาร · total",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6730,
+                      "error": {
+                        "message": "Error: data-n-warn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"0\"\u001b[39m",
+                        "stack": "Error: data-n-warn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"0\"\u001b[39m\n    at /workspace/plans/test-32b/app/test/e2e/ops.spec.ts:230:72",
+                        "location": {
+                          "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                          "column": 72,
+                          "line": 230
+                        },
+                        "snippet": "  228 |     await banner(page, `TC-G9-1 · คาด: 80.0 total=8 4/1/0/2/1 none · พบ: ${u['data-ok-rate']} total=${u['data-total']} ${u['data-n-ok']}/${u['data-n-warn']}/${u['data-n-alert']}/${u['data-n-invalid']}/${u['data-n-error']} ${u['data-alert']}`, ok);\n  229 |     await hold(page, 2500);\n> 230 |     for (const [k, v] of Object.entries(exp)) expect((u as any)[k], k).toBe(v);\n      |                                                                        ^\n  231 |   });\n  232 |\n  233 |   test('TC-G11-1 CSV ตรงกับ report-row (ต่อจาก G9-1)', async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "column": 72,
+                            "line": 230
+                          },
+                          "message": "Error: data-n-warn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"0\"\u001b[39m\n\n  228 |     await banner(page, `TC-G9-1 · คาด: 80.0 total=8 4/1/0/2/1 none · พบ: ${u['data-ok-rate']} total=${u['data-total']} ${u['data-n-ok']}/${u['data-n-warn']}/${u['data-n-alert']}/${u['data-n-invalid']}/${u['data-n-error']} ${u['data-alert']}`, ok);\n  229 |     await hold(page, 2500);\n> 230 |     for (const [k, v] of Object.entries(exp)) expect((u as any)[k], k).toBe(v);\n      |                                                                        ^\n  231 |   });\n  232 |\n  233 |   test('TC-G11-1 CSV ตรงกับ report-row (ต่อจาก G9-1)', async ({ page }) => {\n    at /workspace/plans/test-32b/app/test/e2e/ops.spec.ts:230:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:09:55.542Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G9-1--5797b-ALID-ERROR-ในตัวหาร-·-total-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G9-1--5797b-ALID-ERROR-ในตัวหาร-·-total-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/t11/pw4/ops-G9-G10-รายงาน-TC-G9-1--5797b-ALID-ERROR-ในตัวหาร-·-total-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "column": 72,
+                        "line": 230
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-a084cf099b9305e3181d",
+              "file": "ops.spec.ts",
+              "line": 220,
+              "column": 3
+            },
+            {
+              "title": "TC-G11-1 CSV ตรงกับ report-row (ต่อจาก G9-1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.385Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-6761998dace856a9e471",
+              "file": "ops.spec.ts",
+              "line": 233,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-2 G9 ใช้สถานะหลังแก้ผล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.387Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-180e21b5eb095f3c9c34",
+              "file": "ops.spec.ts",
+              "line": 264,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-3 ตัวหาร 0 → NA · หน่วยงานไม่มีรายการ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-5f296e136f28785281fa",
+              "file": "ops.spec.ts",
+              "line": 283,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-4 report-date เริ่มวันนี้ Asia/Bangkok · เปลี่ยนวันได้ (ต่อจาก G9-3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.392Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-16c60d0018c62517bfa5",
+              "file": "ops.spec.ts",
+              "line": 297,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G12 สิทธิ์",
+          "file": "ops.spec.ts",
+          "line": 315,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G12-1 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.394Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-428ca27e4c7e28abfc2e",
+              "file": "ops.spec.ts",
+              "line": 323,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-2 ผู้ตรวจทานเห็นทุกหน่วยงาน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.396Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-484dc857c0928eaba268",
+              "file": "ops.spec.ts",
+              "line": 339,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-3 ผู้ดูแลระบบส่งงานไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.397Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-3d1585935b8375bf488f",
+              "file": "ops.spec.ts",
+              "line": 351,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-4 ผู้ดูแลระบบแก้ผลไม่ได้ (UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.399Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-17d89e7deef6a6d8c285",
+              "file": "ops.spec.ts",
+              "line": 368,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-5 ผู้ส่งงานเปิด /telemetry /report ไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-401e0ad79bf45e0f5f94",
+              "file": "ops.spec.ts",
+              "line": 382,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-6 ผู้ดูแลระบบเห็น /telemetry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.403Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-8505b543d32ea5147292",
+              "file": "ops.spec.ts",
+              "line": 395,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-7 ไม่ล็อกอินเข้าหน้าใดไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.404Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-be296ef3ed844c840f8b",
+              "file": "ops.spec.ts",
+              "line": 412,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-8 ผู้ตรวจทานส่งงานและดู /telemetry ไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.405Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-5b8a5cf3b9224bd9151d",
+              "file": "ops.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-9 ผู้ดูแลระบบดูผลและรายงานไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/ops.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:10:02.407Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f5560b2f8010d8279b6a-ea9be429e7910c9c6bfa",
+              "file": "ops.spec.ts",
+              "line": 438,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "rules.spec.ts",
+      "file": "rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 ต่ำกว่าเส้น D = 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:08.292Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/tmp/t11/pw4/rules-TC-R1-1-R1-ต่ำกว่าเส้น-D-0-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-dbd423a51d5a77edf6b8",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น D = 1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4355,
+                  "error": {
+                    "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /workspace/plans/test-32b/app/test/e2e/rules.spec.ts:84:47",
+                    "location": {
+                      "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                      "column": 47,
+                      "line": 84
+                    },
+                    "snippet": "  82 |\n  83 |     expect(row['data-unit']).toBe('U1');\n> 84 |     expect(row['data-status'], 'data-status').toBe(c.expected);\n     |                                               ^\n  85 |     expect(row['data-original-status'], 'data-original-status').toBe(c.expected);\n  86 |     expect(apiRow.status, 'API status').toBe(c.expected);\n  87 |     c.extra?.(apiRow);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                        "column": 47,
+                        "line": 84
+                      },
+                      "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  82 |\n  83 |     expect(row['data-unit']).toBe('U1');\n> 84 |     expect(row['data-status'], 'data-status').toBe(c.expected);\n     |                                               ^\n  85 |     expect(row['data-original-status'], 'data-original-status').toBe(c.expected);\n  86 |     expect(apiRow.status, 'API status').toBe(c.expected);\n  87 |     c.extra?.(apiRow);\n    at /workspace/plans/test-32b/app/test/e2e/rules.spec.ts:84:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:12.938Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/t11/pw4/rules-TC-R1-2-R1-เท่ากับเส้น-D-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/tmp/t11/pw4/rules-TC-R1-2-R1-เท่ากับเส้น-D-1-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/t11/pw4/rules-TC-R1-2-R1-เท่ากับเส้น-D-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "column": 47,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-947df4795c0ad029687d",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 สูงกว่าเส้น D = 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.376Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-486112750bcf7f1d0454",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 D = 2 ทางขาด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.377Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-291652eb75d2de191702",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 R2 ต่ำกว่าเส้น gross_c 999,999",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.378Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-a7247e0712ae96fe17d5",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 R2 เท่ากับเส้น gross_c 1,000,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.379Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4b71fc6fc9b1d9e20340",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 R2 สูงกว่าเส้น gross_c 1,000,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-5a9b51c31d63f558181f",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 R3 M = 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.382Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4539dca6d885ebca3b6f",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 R3 M = 1 (invoice_no null · DC-2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.383Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-1346952b7a1bc681e554",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 R3 M = 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-2d301f98ca6f3a7caff2",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 gross_c = null",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.386Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-1f91f259d6afe25689ae",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 R4 เท่ากับเส้น gross_c = 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-53655365093f085db36a",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 R4 สูงกว่าเส้น gross_c = 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.389Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-0800b6226b81057377c9",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 G7 R2 WARN + R3 M=2 ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.390Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4440bf75bd50e5b4b28c",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 G7 R4 INVALID + R3 M=2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-0bd704308c08228f35aa",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → ค่าเริ่มต้น",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-cfacb75c3013acce2e97",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-G7-3 G7 R1 ALERT + R3 M=1 WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.393Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4a998341fcfeaffc09b5",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-G7-4 G7 R2 + R3 M=1 (WARN + WARN)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-ebfbf7140745139606aa",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        },
+        {
+          "title": "TC-G7-5 G7 R4 + R3 M=4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/plans/test-32b/app/test/e2e/rules.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T04:10:17.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-5365db853c741893667f",
+          "file": "rules.spec.ts",
+          "line": 60,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T04:05:32.033Z",
+    "duration": 285421.043,
+    "expected": 45,
+    "skipped": 30,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

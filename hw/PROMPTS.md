@@ -409,3 +409,32 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - เวลาจริงของ D06 รวมช่วงที่เครื่องผู้ควบคุมเข้า Modern Standby 02:10–08:12 · แก้ k ของ yolo ใน calib.json ให้หักช่วงหลับ (บันทึกท้าย `plan/dashboard-32/REPORT.md`)
 - ทดสอบกับ **Modal sandbox จริงแบบไม่มี GPU** (app `hw-probe` ชื่อ `dash-test` · รัน `fake_run.py` ใน sandbox · ปิดแล้ว): collector อ่าน phase/GPU/evidence sha ได้ · จับภาพ `train_` 10 ภาพ `eval_` 3 ภาพ อัปโหลดครบ `late=0` · `capture.py videos` **ล้ม** `TypeError: 'float' object cannot be interpreted as an integer` → แก้ `ModalSource._exec` ให้ส่ง `timeout` เป็น int → ได้ `train.mp4` 0.17 MB · `eval.mp4` 0.07 MB บนเครื่องเช่า · GIF 8 วินาที 960 px 2.4 MB
 - เพิ่มหัวข้อ "รันบน Windows" ใน `app/dashboard/README.md` · คัดลอกโค้ดเข้า `app/dashboard/` ของทั้ง 2 repo · แผน/ผล run ที่ `plan/dashboard-32/` และ `agent-team/dashboard-32/`
+
+## ระยะ D · Verification (19 ธ.ค. 2569 08:22–11:25 · เวลาไทย)
+
+### การตัดสินใจของผู้สอบ
+
+ผู้สอบสั่งให้ทำงานต่อยาว ๆ โดยไม่ต้องรอถาม (**"โอเค เสร็จแล้วบอก ทำต่อยาวๆ"** · **"ทำยาว เลยถ้า token หมดก็รอ re แล้วทำต่อ"**) · Claude Code จึงวางแผน `test-32b` 12 บล็อก (T01–T12) แล้วให้ dag-planner + agent-team รันใน container `multi-account`
+
+### พรอมต์ที่ใช้
+
+พรอมต์เต็มของทุกบล็อกอยู่ใน [`plan/test-32b/graph.json`](plan/test-32b/graph.json) · ทุกบล็อกมีข้อห้ามแบบ black-box เหมือนกัน: อ้าง Requirement จาก `hw/docs/` (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ห้ามเปิด** โค้ดเว็บ · `scripts/` · `INTEGRATION.md` · `BUGS-SECRET*` · `PROMPTS.md` · `plan/` · `agent-team/` · `results/answers/` · container ไม่ได้ mount ไฟล์เหล่านี้ให้โฟลเดอร์ทำงานของทีมทดสอบ (โฟลเดอร์ `ref-docs/` มีแค่ 4 เอกสาร)
+
+| บล็อก | งาน | บัญชี | ผล |
+|---|---|---|---|
+| T01 | Test Charter ≥ 4 ใบ | yolo1 | `test/CHARTERS.md` |
+| T02 · T03 | สำรวจ charter ด้วย playwright-cli | yolo2 · yolo1 | `test/exploration/` |
+| T04 | รวม EXPLORATION.md | cyolo2 (Codex) | `test/EXPLORATION.md` |
+| T05 | Test Plan ≥ 30 Test Case | yolo2 | `test/TEST-PLAN.md` (90 TC + GPU 3) |
+| T06 | ตรวจไขว้ Test Plan (อีกค่าย) | **cyolo2 (Codex)** | `test/PLAN-REVIEW.md` |
+| T07 | แก้ Test Plan ตามผลตรวจ | yolo1 | `test/PLAN-CHANGES.md` |
+| T08–T10 | Playwright spec (กติกาเฉพาะข้อ · Dispatcher G1–G6 · แก้ผล/รายงาน/สิทธิ์/telemetry) | yolo3 · yolo2 · yolo1 | `test/e2e/*.spec.ts` |
+| T11 | รันทั้งหมด 2 รอบ + GIF + TEST-REPORT | yolo3 | `test/TEST-REPORT.md` · `evidence/gif/TC-*.gif` 93 ไฟล์ 46.5 MB |
+| T12 | ล่าบั๊ก `BUG_MODE=1` | yolo2 | `test/BUG-HUNT.md` · จับได้ **3 กติกา (R1 · R3 · G6)** |
+
+### สิ่งที่ผู้ควบคุมทำหลัง run
+
+- ตรวจ BUG-HUNT เทียบ `docs/BUGS-SECRET.md` (ผู้ควบคุมเปิดได้ · ทีมทดสอบเปิดไม่ได้): บั๊กที่ฝัง 3 ข้อ R1 (D ≥ 1) · R3 (M = 1 → ALERT) · G6 (รับถึง 201) **จับได้ครบ 3/3** ไม่มีกติกาที่จับผิด
+- TC-SYS-5 (build-stamp) ไม่ผ่านเพราะ `tools/stack.sh` ไม่ส่ง `GIT_COMMIT` ให้เว็บ จึงแสดง `dev` · แก้ให้ stack ตั้ง `GIT_COMMIT=f82f000` แล้วรันซ้ำเฉพาะข้อนี้ → ผ่าน · สร้าง GIF ใหม่ · บันทึกเป็นหัวข้อ 9 ของ `test/TEST-REPORT.md` (ไม่แก้ข้อความของทีม)
+- เครื่องของผู้ควบคุมหลับ 08:22–10:10 ระหว่าง T02/T03 (process หยุด ไม่เสียงาน) · แก้ k ใน `calib.json` และบันทึกท้าย `plan/test-32b/REPORT.md`
+- ไม่ commit ภาพ fixture ที่สร้างได้ใหม่ (`test/e2e/fixtures/make_fixtures.py` · `g_make.py` สร้างซ้ำได้) และวิดีโอดิบ/trace ของ Playwright (GIF คือหลักฐาน) · คัดลอกแผนไป `plan/test-32b/` และไฟล์ของ run ไป `agent-team/test-32b/` · คำตอบของแต่ละบล็อกอยู่ใน [`results/answers/D1-D5.md`](results/answers/D1-D5.md)

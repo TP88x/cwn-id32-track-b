@@ -1,0 +1,101 @@
+npm notice run app@1.0.0 npx
+npm notice run 'playwright' test -c test/e2e/playwright.config.ts rules.spec.ts dispatcher.spec.ts ops.spec.ts
+
+Running 81 tests using 1 worker
+
+  ✓   1 [chromium] › test/e2e/dispatcher.spec.ts:94:3 › รับชุด G1 · G2 · G3 › TC-G1-1 G1 ชุดว่าง 0 ไฟล์ (API + UI) (5.2s)
+  ✓   2 [chromium] › test/e2e/dispatcher.spec.ts:121:3 › รับชุด G1 · G2 · G3 › TC-G1-2 G1 ขอบล่าง 1 ไฟล์ (3.2s)
+  ✓   3 [chromium] › test/e2e/dispatcher.spec.ts:125:3 › รับชุด G1 · G2 · G3 › TC-G1-3 G1 ต่ำกว่าเส้น 29 ไฟล์ (3.6s)
+  ✓   4 [chromium] › test/e2e/dispatcher.spec.ts:129:3 › รับชุด G1 · G2 · G3 › TC-G1-4 G1 เท่ากับเส้น 30 ไฟล์ + เสร็จใน 60 วินาที (4.4s)
+  ✓   5 [chromium] › test/e2e/dispatcher.spec.ts:162:3 › รับชุด G1 · G2 · G3 › TC-G1-5 G1 สูงกว่าเส้น 31 ไฟล์ (4.9s)
+  ✓   6 [chromium] › test/e2e/dispatcher.spec.ts:166:3 › รับชุด G1 · G2 · G3 › TC-G2-1 G2 ต่ำกว่าเส้น 5,242,879 ไบต์ (3.4s)
+  ✓   7 [chromium] › test/e2e/dispatcher.spec.ts:170:3 › รับชุด G1 · G2 · G3 › TC-G2-2 G2 เท่ากับเส้น 5,242,880 ไบต์ (3.5s)
+  ✓   8 [chromium] › test/e2e/dispatcher.spec.ts:174:3 › รับชุด G1 · G2 · G3 › TC-G2-3 G2 สูงกว่าเส้น 5,242,881 ไบต์ ปนไฟล์ปกติ (4.7s)
+  ✓   9 [chromium] › test/e2e/dispatcher.spec.ts:178:3 › รับชุด G1 · G2 · G3 › TC-G2-4 G2 ชนิด PNG (3.3s)
+  ✓  10 [chromium] › test/e2e/dispatcher.spec.ts:182:3 › รับชุด G1 · G2 · G3 › TC-G2-5 G2 GIF ปนในชุด (4.6s)
+  ✓  11 [chromium] › test/e2e/dispatcher.spec.ts:186:3 › รับชุด G1 · G2 · G3 › TC-G2-6 G2 PDF (API) (3.6s)
+  ✓  12 [chromium] › test/e2e/dispatcher.spec.ts:202:3 › รับชุด G1 · G2 · G3 › TC-G2-7 G2 ตรวจ magic bytes ไม่ใช่นามสกุล (4.8s)
+  ✓  13 [chromium] › test/e2e/dispatcher.spec.ts:206:3 › รับชุด G1 · G2 · G3 › TC-G3-1 G3 ต่ำกว่าเส้น ด่วน 4 (3.5s)
+  ✓  14 [chromium] › test/e2e/dispatcher.spec.ts:210:3 › รับชุด G1 · G2 · G3 › TC-G3-2 G3 เท่ากับเส้น ด่วน 5 (3.6s)
+  ✓  15 [chromium] › test/e2e/dispatcher.spec.ts:214:3 › รับชุด G1 · G2 · G3 › TC-G3-3 G3 สูงกว่าเส้น ด่วน 6 (5.1s)
+  ✓  16 [chromium] › test/e2e/dispatcher.spec.ts:218:3 › รับชุด G1 · G2 · G3 › TC-G3-4 ชุดปกติ 6 ไม่ถูกจำกัดด้วย G3 (3.7s)
+  ✓  17 [chromium] › test/e2e/dispatcher.spec.ts:246:3 › Dispatcher G4 · G5 › TC-G4-1 G4 มีปกติรอ ด่วนติดกันไม่เกิน 4 (4:1) (5.1s)
+  ✓  18 [chromium] › test/e2e/dispatcher.spec.ts:278:3 › Dispatcher G4 · G5 › TC-G4-2 G4 ไม่มีปกติรอ ด่วนติดกันได้ไม่จำกัด (4.2s)
+  ✓  19 [chromium] › test/e2e/dispatcher.spec.ts:314:3 › Dispatcher G4 · G5 › TC-G5-1 G5 ล้มเหลว 2 ครั้ง ครั้งที่ 3 สำเร็จ (4.7s)
+  ✓  20 [chromium] › test/e2e/dispatcher.spec.ts:330:3 › Dispatcher G4 · G5 › TC-G5-2 G5 ล้มเหลว 3 ครั้ง ERROR ไม่มีครั้งที่ 4 (7.5s)
+  ✓  21 [chromium] › test/e2e/dispatcher.spec.ts:349:3 › Dispatcher G4 · G5 › TC-G5-3 G5 รายการอื่นในชุดไม่ได้รับผลกระทบ (2.3s)
+  ✓  22 [chromium] › test/e2e/dispatcher.spec.ts:359:3 › Dispatcher G4 · G5 › TC-G5-4 G5 ผู้ส่งส่งรายการ ERROR ใหม่ได้ (5.4s)
+  ✓  23 [chromium] › test/e2e/dispatcher.spec.ts:418:3 › เพดาน 429 G6 › TC-G6-1 G6 P + n = 199 รับ (7.6s)
+  ✓  24 [chromium] › test/e2e/dispatcher.spec.ts:436:3 › เพดาน 429 G6 › TC-G6-2 G6 P + n = 200 รับ (4.9s)
+  ✓  25 [chromium] › test/e2e/dispatcher.spec.ts:451:3 › เพดาน 429 G6 › TC-G6-3 G6 P + n = 201 ได้ 429 Retry-After 60 (4.2s)
+  ✓  26 [chromium] › test/e2e/dispatcher.spec.ts:467:3 › เพดาน 429 G6 › TC-G6-4 G6 Retry-After ที่ P + n = 208 (4.5s)
+  ✓  27 [chromium] › test/e2e/dispatcher.spec.ts:472:3 › เพดาน 429 G6 › TC-G6-5 G6 Retry-After ที่ P + n = 209 (4.6s)
+  ✓  28 [chromium] › test/e2e/dispatcher.spec.ts:477:3 › เพดาน 429 G6 › TC-G6-6 G6 Retry-After ที่ P + n = 217 ข้ามหน่วยงาน (4.7s)
+  ✓  29 [chromium] › test/e2e/dispatcher.spec.ts:482:3 › เพดาน 429 G6 › TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ + คิวระบาย (13.6s)
+  ✓  30 [chromium] › test/e2e/ops.spec.ts:54:3 › G8 override › TC-G8-1 เหตุผล 9 ตัวอักษร → ปฏิเสธ (3.8s)
+  ✓  31 [chromium] › test/e2e/ops.spec.ts:67:3 › G8 override › TC-G8-2 เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม (2.1s)
+  ✓  32 [chromium] › test/e2e/ops.spec.ts:78:3 › G8 override › TC-G8-3 เหตุผล 11 ตัวอักษร → รับ · แก้ซ้ำ (2.1s)
+  ✓  33 [chromium] › test/e2e/ops.spec.ts:87:3 › G8 override › TC-G8-4 ตัดช่องว่างหัวท้ายก่อนนับ (3.4s)
+  ✓  34 [chromium] › test/e2e/ops.spec.ts:98:3 › G8 override › TC-G8-5 ผู้ส่งงานแก้ผลไม่ได้ (2.9s)
+  ✓  35 [chromium] › test/e2e/ops.spec.ts:116:3 › G8 override › TC-G8-6 ผู้ดูแลระบบแก้ผลไม่ได้ (2.5s)
+  ✓  36 [chromium] › test/e2e/ops.spec.ts:128:3 › G8 override › TC-G8-7 ประวัติการแก้ครบ · ตัวเลือกสถานะจำกัด (3.3s)
+  ✓  37 [chromium] › test/e2e/ops.spec.ts:147:3 › G8 override › TC-G8-8 แก้รายการ ERROR ได้ (2.2s)
+  ✓  38 [chromium] › test/e2e/ops.spec.ts:174:3 › G9/G10 รายงาน › TC-G10-1 G10 ต่ำกว่าเกณฑ์ 0.1 → แดง (staff1 134 รายการ · staff2 5 รายการ วันเดียวกันกับ G10-2) (11.5s)
+  ✓  39 [chromium] › test/e2e/ops.spec.ts:193:3 › G9/G10 รายงาน › TC-G10-2 G10 เท่ากับเกณฑ์ → ไม่แดง (ต่อจาก G10-1) (1.9s)
+  ✓  40 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G10-3 G10 สูงกว่าเกณฑ์ 0.1 → ไม่แดง (9.5s)
+  ✓  41 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G10-4 ชุดเร็ว 75.0 (3.2s)
+  ✓  42 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G10-5 ชุดเร็ว 80.0 (3.3s)
+  ✓  43 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G10-6 ชุดเร็ว 83.3 (3.4s)
+  ✓  44 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G9-5 G9 ปัดครึ่งขึ้น 6.25 → 6.3 (4.0s)
+  ✓  45 [chromium] › test/e2e/ops.spec.ts:204:5 › G9/G10 รายงาน › TC-G9-6 G9 ทศนิยมไม่รู้จบ 66.7 (3.4s)
+  ✓  46 [chromium] › test/e2e/ops.spec.ts:220:3 › G9/G10 รายงาน › TC-G9-1 G9 ไม่นับ INVALID ERROR ในตัวหาร · total (5.6s)
+  ✓  47 [chromium] › test/e2e/ops.spec.ts:233:3 › G9/G10 รายงาน › TC-G11-1 CSV ตรงกับ report-row (ต่อจาก G9-1) (3.9s)
+  ✓  48 [chromium] › test/e2e/ops.spec.ts:264:3 › G9/G10 รายงาน › TC-G9-2 G9 ใช้สถานะหลังแก้ผล (4.5s)
+  ✓  49 [chromium] › test/e2e/ops.spec.ts:283:3 › G9/G10 รายงาน › TC-G9-3 ตัวหาร 0 → NA · หน่วยงานไม่มีรายการ (5.6s)
+  ✓  50 [chromium] › test/e2e/ops.spec.ts:297:3 › G9/G10 รายงาน › TC-G9-4 report-date เริ่มวันนี้ Asia/Bangkok · เปลี่ยนวันได้ (ต่อจาก G9-3) (3.3s)
+  ✓  51 [chromium] › test/e2e/ops.spec.ts:323:3 › G12 สิทธิ์ › TC-G12-1 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง (2.1s)
+  ✓  52 [chromium] › test/e2e/ops.spec.ts:339:3 › G12 สิทธิ์ › TC-G12-2 ผู้ตรวจทานเห็นทุกหน่วยงาน (1.8s)
+  ✓  53 [chromium] › test/e2e/ops.spec.ts:351:3 › G12 สิทธิ์ › TC-G12-3 ผู้ดูแลระบบส่งงานไม่ได้ (2.8s)
+  ✓  54 [chromium] › test/e2e/ops.spec.ts:368:3 › G12 สิทธิ์ › TC-G12-4 ผู้ดูแลระบบแก้ผลไม่ได้ (UI) (1.9s)
+  ✓  55 [chromium] › test/e2e/ops.spec.ts:382:3 › G12 สิทธิ์ › TC-G12-5 ผู้ส่งงานเปิด /telemetry /report ไม่ได้ (2.1s)
+  ✓  56 [chromium] › test/e2e/ops.spec.ts:395:3 › G12 สิทธิ์ › TC-G12-6 ผู้ดูแลระบบเห็น /telemetry (2.6s)
+  ✓  57 [chromium] › test/e2e/ops.spec.ts:412:3 › G12 สิทธิ์ › TC-G12-7 ไม่ล็อกอินเข้าหน้าใดไม่ได้ (1.6s)
+  ✓  58 [chromium] › test/e2e/ops.spec.ts:422:3 › G12 สิทธิ์ › TC-G12-8 ผู้ตรวจทานส่งงานและดู /telemetry ไม่ได้ (2.5s)
+  ✓  59 [chromium] › test/e2e/ops.spec.ts:438:3 › G12 สิทธิ์ › TC-G12-9 ผู้ดูแลระบบดูผลและรายงานไม่ได้ (1.8s)
+  ✓  60 [chromium] › test/e2e/ops.spec.ts:457:3 › Telemetry / NGINX › TC-SYS-3 2 upstream รับงาน (least_conn) + ล็อก NGINX (7.3s)
+  ✓  61 [chromium] › test/e2e/ops.spec.ts:490:3 › Telemetry / NGINX › TC-SYS-7 ล็อก NGINX 1:1 กับ data-request-id (ต่อจาก SYS-3) (4.7s)
+ Container d32b-mock-ai-1-1 Stopping 
+ Container d32b-mock-ai-1-1 Stopped 
+
+ Container d32b-mock-ai-1-1 Starting 
+ Container d32b-mock-ai-1-1 Started 
+
+db running
+mock-ai-0 running
+mock-ai-1 running
+nginx running
+web running
+{"status":"ok"}
+
+  ✓  62 [chromium] › test/e2e/ops.spec.ts:512:3 › Telemetry / NGINX › TC-SYS-4 หยุด mock-ai-1 → Failover (ไม่ใช่ ERROR) (27.4s)
+  ✓  63 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R1-1 R1 ต่ำกว่าเส้น D = 0 (2.8s)
+  ✓  64 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R1-2 R1 เท่ากับเส้น D = 1 (2.8s)
+  ✓  65 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R1-3 R1 สูงกว่าเส้น D = 2 (2.8s)
+  ✓  66 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R1-4 R1 D = 2 ทางขาด (2.9s)
+  ✓  67 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R2-1 R2 ต่ำกว่าเส้น gross_c 999,999 (2.9s)
+  ✓  68 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R2-2 R2 เท่ากับเส้น gross_c 1,000,000 (2.9s)
+  ✓  69 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R2-3 R2 สูงกว่าเส้น gross_c 1,000,001 (2.8s)
+  ✓  70 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R3-1 R3 M = 0 (2.8s)
+  ✓  71 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R3-2 R3 M = 1 (invoice_no null · DC-2) (2.9s)
+  ✓  72 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R3-3 R3 M = 2 (2.9s)
+  ✓  73 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R4-1 R4 gross_c = null (3.0s)
+  ✓  74 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R4-2 R4 เท่ากับเส้น gross_c = 1 (2.9s)
+  ✓  75 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-R4-3 R4 สูงกว่าเส้น gross_c = 2 (2.9s)
+  ✓  76 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-PRI-1 G7 R2 WARN + R3 M=2 ALERT (2.9s)
+  ✓  77 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-PRI-2 G7 R4 INVALID + R3 M=2 (2.9s)
+  ✓  78 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → ค่าเริ่มต้น (3.2s)
+  ✓  79 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-G7-3 G7 R1 ALERT + R3 M=1 WARN (2.9s)
+  ✓  80 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-G7-4 G7 R2 + R3 M=1 (WARN + WARN) (2.9s)
+  ✓  81 [chromium] › test/e2e/rules.spec.ts:60:3 › TC-G7-5 G7 R4 + R3 M=4 (2.9s)
+
+  81 passed (5.8m)

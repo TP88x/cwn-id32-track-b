@@ -1,0 +1,65 @@
+npm notice run app@1.0.0 npx
+npm notice run 'playwright' test -c test/e2e/playwright.config.ts sys.spec.ts -g RES-3|SYS|GPU
+
+Running 11 tests using 1 worker
+
+RES-1 amounts shown: 9 345,79,654,21
+  ✓   1 [chromium] › test/e2e/sys.spec.ts:20:3 › RES › TC-RES-1 แอตทริบิวต์ result-row ครบ + ค่าที่อ่าน (5.6s)
+  ✓   2 [chromium] › test/e2e/sys.spec.ts:66:3 › RES › TC-RES-2 /results ≥ 300 แถวหน้าเดียว ใหม่อยู่บน (24.5s)
+  ✓   3 [chromium] › test/e2e/sys.spec.ts:104:3 › RES › TC-RES-3 ภาพต้นฉบับตามสิทธิ์ (US-23) (6.6s)
+  ✓   4 [chromium] › test/e2e/sys.spec.ts:136:3 › SYS › TC-SYS-1 /api/health (4.7s)
+  ✓   5 [chromium] › test/e2e/sys.spec.ts:151:3 › SYS › TC-SYS-2 ล็อกอิน 4 บัญชี · รหัสผิดเข้าไม่ได้ (7.7s)
+SYS-5 stamps:
+login: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:13.460Z
+submit: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:14.231Z
+results: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:14.359Z
+report: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:15.082Z
+telemetry: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:15.775Z
+issues: login: commit="dev" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | submit: commit="dev" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | results: commit="dev" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | report: commit="dev" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | telemetry: commit="dev" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)
+  ✘   6 [chromium] › test/e2e/sys.spec.ts:176:3 › SYS › TC-SYS-5 build-stamp ทุกหน้า (5.5s)
+SYS-6 observation: replay old cookie /api/results → 200
+  ✓   7 [chromium] › test/e2e/sys.spec.ts:200:3 › SYS › TC-SYS-6 ออกจากระบบ (4.0s)
+  ✓   8 [chromium] › test/e2e/sys.spec.ts:221:3 › SYS › TC-SYS-8 API ทดสอบต้องมี key · reset ตั้ง seq ใหม่ (7.5s)
+  ✓   9 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-1 สคริปต์เทรน (FR-22 · NFR-10) (5.9s)
+  ✓  10 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-2 สคริปต์วัดผล (FR-23 · NFR-04) (5.7s)
+  ✓  11 [chromium] › test/e2e/sys.spec.ts:260:5 › GPU (หลักฐานนอกโหมดจำลอง) › TC-GPU-3 loadgen และ Failover (FR-21 · FR-24) (5.5s)
+
+
+  1) [chromium] › test/e2e/sys.spec.ts:176:3 › SYS › TC-SYS-5 build-stamp ทุกหน้า ──────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "login: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)",
+    +   "submit: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)",
+    +   "results: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)",
+    +   "report: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)",
+    +   "telemetry: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)",
+    + ]
+
+      195 |     await hold(page, 2500);
+      196 |     console.log('SYS-5 stamps:\n' + seen.join('\n') + '\nissues: ' + bad.join(' | '));
+    > 197 |     expect(bad).toEqual([]);
+          |                 ^
+      198 |   });
+      199 |
+      200 |   test('TC-SYS-6 ออกจากระบบ', async ({ page }) => {
+        at /workspace/plans/test-32b/app/test/e2e/sys.spec.ts:197:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../../tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/error-context.md
+
+  1 failed
+    [chromium] › test/e2e/sys.spec.ts:176:3 › SYS › TC-SYS-5 build-stamp ทุกหน้า ───────────────────
+  10 passed (1.5m)

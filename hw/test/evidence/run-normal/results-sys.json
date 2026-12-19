@@ -1,0 +1,686 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/test-32b/app/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "test/e2e/playwright.config.ts",
+      "sys.spec.ts",
+      "-g",
+      "RES-3|SYS|GPU"
+    ],
+    "configFile": "/workspace/plans/test-32b/app/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/test-32b/app/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/t11/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/test-32b/app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/t11/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/test-32b/app/test/e2e",
+        "snapshotDir": "/workspace/plans/test-32b/app/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3432",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 10000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "args": [
+              "--no-sandbox"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/t11/pw2/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sys.spec.ts",
+      "file": "sys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RES",
+          "file": "sys.spec.ts",
+          "line": 19,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-RES-1 แอตทริบิวต์ result-row ครบ + ค่าที่อ่าน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5589,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "RES-1 amounts shown: 9 345,79,654,21\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:54:24.038Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-RES-TC-RES-1-แอตทริบิวต์-result-row-ครบ-ค่าที่อ่าน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-d9297edbf0e11785fe78",
+              "file": "sys.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "TC-RES-2 /results ≥ 300 แถวหน้าเดียว ใหม่อยู่บน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24451,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:54:29.899Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-RES-TC-RES-2-results-≥-300-แถวหน้าเดียว-ใหม่อยู่บน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-533c830a00cede08c32d",
+              "file": "sys.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "TC-RES-3 ภาพต้นฉบับตามสิทธิ์ (US-23)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:54:54.354Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-RES-TC-RES-3-ภาพต้นฉบับตามสิทธิ์-US-23--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-b7871c1bdb0a21cbf3be",
+              "file": "sys.spec.ts",
+              "line": 104,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "SYS",
+          "file": "sys.spec.ts",
+          "line": 135,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-SYS-1 /api/health",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4705,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:00.959Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-1-api-health-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-e7c3c55f94c4ad95cb09",
+              "file": "sys.spec.ts",
+              "line": 136,
+              "column": 3
+            },
+            {
+              "title": "TC-SYS-2 ล็อกอิน 4 บัญชี · รหัสผิดเข้าไม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7697,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:05.670Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-2-ล็อกอิน-4-บัญชี-·-รหัสผิดเข้าไม่ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-254dea38a3f700e508f0",
+              "file": "sys.spec.ts",
+              "line": 151,
+              "column": 3
+            },
+            {
+              "title": "TC-SYS-5 build-stamp ทุกหน้า",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5491,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"login: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"submit: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"results: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"report: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"telemetry: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"login: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"submit: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"results: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"report: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"telemetry: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /workspace/plans/test-32b/app/test/e2e/sys.spec.ts:197:17",
+                        "location": {
+                          "file": "/workspace/plans/test-32b/app/test/e2e/sys.spec.ts",
+                          "column": 17,
+                          "line": 197
+                        },
+                        "snippet": "  195 |     await hold(page, 2500);\n  196 |     console.log('SYS-5 stamps:\\n' + seen.join('\\n') + '\\nissues: ' + bad.join(' | '));\n> 197 |     expect(bad).toEqual([]);\n      |                 ^\n  198 |   });\n  199 |\n  200 |   test('TC-SYS-6 ออกจากระบบ', async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/test-32b/app/test/e2e/sys.spec.ts",
+                            "column": 17,
+                            "line": 197
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"login: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"submit: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"results: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"report: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+   \"telemetry: commit=\\\"dev\\\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  195 |     await hold(page, 2500);\n  196 |     console.log('SYS-5 stamps:\\n' + seen.join('\\n') + '\\nissues: ' + bad.join(' | '));\n> 197 |     expect(bad).toEqual([]);\n      |                 ^\n  198 |   });\n  199 |\n  200 |   test('TC-SYS-6 ออกจากระบบ', async ({ page }) => {\n    at /workspace/plans/test-32b/app/test/e2e/sys.spec.ts:197:17"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "SYS-5 stamps:\nlogin: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:13.460Z\nsubmit: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:14.231Z\nresults: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:14.359Z\nreport: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:15.082Z\ntelemetry: hw-32b-xp4xcb · mock · dev · 2026-12-19T03:55:15.775Z\nissues: login: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | submit: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | results: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | report: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19) | telemetry: commit=\"dev\" ไม่ใช่ hex 7–12 (ผลสำรวจ C7-19)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:13.374Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-5-build-stamp-ทุกหน้า-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/test-32b/app/test/e2e/sys.spec.ts",
+                        "column": 17,
+                        "line": 197
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-f490707432c6e3d040a9",
+              "file": "sys.spec.ts",
+              "line": 176,
+              "column": 3
+            },
+            {
+              "title": "TC-SYS-6 ออกจากระบบ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4032,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "SYS-6 observation: replay old cookie /api/results → 200\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:23.780Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-6-ออกจากระบบ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-d1d51220af96af9eba7c",
+              "file": "sys.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "TC-SYS-8 API ทดสอบต้องมี key · reset ตั้ง seq ใหม่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7531,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:28.067Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-SYS-TC-SYS-8-API-ทดสอบต้องมี-key-·-reset-ตั้ง-seq-ใหม่-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-f922bdb22749ba593d2b",
+              "file": "sys.spec.ts",
+              "line": 221,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "GPU (หลักฐานนอกโหมดจำลอง)",
+          "file": "sys.spec.ts",
+          "line": 252,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-GPU-1 สคริปต์เทรน (FR-22 · NFR-10)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "BLOCKED",
+                      "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:35.608Z",
+                      "annotations": [
+                        {
+                          "type": "BLOCKED",
+                          "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-GPU-หลักฐานนอกโหมดจำลอ-fa331-สคริปต์เทรน-FR-22-·-NFR-10--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-cb83223fe0b75a2b14c7",
+              "file": "sys.spec.ts",
+              "line": 260,
+              "column": 5
+            },
+            {
+              "title": "TC-GPU-2 สคริปต์วัดผล (FR-23 · NFR-04)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "BLOCKED",
+                      "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:41.505Z",
+                      "annotations": [
+                        {
+                          "type": "BLOCKED",
+                          "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-GPU-หลักฐานนอกโหมดจำลอ-ef3c1-คริปต์วัดผล-FR-23-·-NFR-04--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-9e30d5cbb4bf0af36aba",
+              "file": "sys.spec.ts",
+              "line": 260,
+              "column": 5
+            },
+            {
+              "title": "TC-GPU-3 loadgen และ Failover (FR-21 · FR-24)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "BLOCKED",
+                      "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5533,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:55:47.242Z",
+                      "annotations": [
+                        {
+                          "type": "BLOCKED",
+                          "description": "ไฟล์ผลระยะ M/C (results/train · predictions · loadgen) อยู่ใน /workspace/ref/a · /workspace/ref/b และ plans/invoiceflow-32b/results ซึ่งห้ามเปิดตามข้อกำหนด black-box ของระยะ D → ตรวจไม่ได้"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/tmp/t11/pw2/sys-GPU-หลักฐานนอกโหมดจำลอ-af090-และ-Failover-FR-21-·-FR-24--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f436335948e999a1d2bd-ddc9f9d041cd8066db07",
+              "file": "sys.spec.ts",
+              "line": 260,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T03:54:20.727Z",
+    "duration": 92150.432,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

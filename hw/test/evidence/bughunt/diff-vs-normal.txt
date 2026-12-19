@@ -1,0 +1,8 @@
+TC ที่ผล BUG_MODE=1 ต่างจาก BUG_MODE=0 (results-full.json เทียบ run-normal/results-run2.json · 92 TC เทียบ 92 TC)
+TC-R1-2   PASS -> FAIL  data-status คาด OK ได้ ALERT (D=1)
+TC-R3-2   PASS -> FAIL  data-status คาด WARN ได้ ALERT (M=1)
+TC-G7-4   PASS -> FAIL  data-status คาด WARN ได้ ALERT (R2+R3 M=1)
+TC-G6-3   PASS -> FAIL  P+n=201 คาด 429 ได้ 201
+TC-G9-1   PASS -> FAIL  data-n-warn คาด 1 ได้ 0 (ผลต่อเนื่องจาก R3)
+TC-G11-1  PASS -> FAIL  CSV คอลัมน์ warn/alert 1,0 -> 0,1 (ผลต่อเนื่องจาก R3)
+ที่ล้มเหมือนกันทั้งสองโหมด: TC-SYS-5 (commit = dev · เว็บผิดเดิม)

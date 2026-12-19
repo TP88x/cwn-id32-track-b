@@ -1,0 +1,19 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "e2e": "playwright test -c test/e2e/playwright.config.ts",
+    "e2e:rules": "playwright test -c test/e2e/playwright.config.ts test/e2e/rules.spec.ts",
+    "e2e:fixtures": "python3 test/e2e/fixtures/make_fixtures.py",
+    "e2e:gif": "bash test/e2e/tools/to-gif.sh"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
