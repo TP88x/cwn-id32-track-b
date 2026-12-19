@@ -477,3 +477,21 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - ผู้ควบคุมดูภาพชุดลับครบ 26 ใบด้วยตา (อ่านเลขที่ วันที่ ยอดรวมจากภาพ เทียบกับ `predictions.jsonl`) ไม่พบใบที่ตอบผิด จึงไม่ระบุ `id` ใน `COMPARE.md` (ไม่เดาให้ครบ 3 `id`) · ภาพชุดลับไม่ commit
 - เขียน `results/train/COMPARE.md` (M4) · `results/serving/SERVING.md` (C5) · `results/answers/M1-M4.md` · `C1-C5.md` · เว็บบนเครื่องผู้สอบกลับเป็นโหมดจำลอง
 - ค่าเช่าจากหน้า Usage ของ Modal ตอนอัดวิดีโอย้อนตรวจ: **$3.34** (ยอดจริงจาก `modal billing report` export หลังปิดเครื่อง ≥ 1 ชั่วโมง ไปอยู่ใน `results/cost.md`)
+
+## ระยะ E · ปิดงาน (19 ธ.ค. 2569 · หลังปิดเครื่องเช่า)
+
+### คำสั่งของผู้สอบ
+
+- **"เราต้องทำให้คะแนนผ่านนะ"** → ผู้ควบคุม (Claude Code) อธิบายว่าคะแนนที่ขึ้นกับตัวเลขของโมเดลแก้ไม่ได้โดยไม่ปลอมผล จึงเน้นทำรายการที่ต้องครบทุกข้อของระยะ E ให้ครบ และตรวจตามรายการ "ตรวจตัวเองก่อนส่ง" ทีละข้อ
+- **"ทำเลย"** (อนุมัติ push หลักฐานปิดงานของแทร็ก B ขึ้น `evidence-live` ใน commit เดียวหลัง export บิล) · **"ต่อ"**
+
+### สิ่งที่ Claude Code ทำ
+
+| งาน | วิธี | ผล |
+|---|---|---|
+| `DELIVERY.md` (E3) | สคริปต์อ่านตาราง traceability ของ `docs/REQUIREMENTS.md` (User Story → FR/BR/NFR) · ตาราง Traceability ของ `test/TEST-PLAN.md` (FR/BR → TC) · ผลรายข้อของ `test/TEST-REPORT.md` แล้วสร้างตาราง User Story → Requirement → Test Case → ผล · ผู้ควบคุมตรวจด้วยตาและแก้เพิ่ม TC ของ `/telemetry` ในเรื่องหน้าสถานะระบบ · เรื่องความแม่นใช้ผลระยะ M/C | ครบทุกเรื่อง Must · ข้อสรุปส่งมอบตาม Exit Criteria |
+| README | ตารางสถานะ M · C · D · E · ลิงก์เอกสารทุกระยะ · ตารางเทียบหลักฐาน Vast.ai กับ Modal | — |
+| ตรวจตัวเอง (E2) | clone ใหม่จาก GitHub ลงโฟลเดอร์ชั่วคราว → `cp .env.example .env` → `docker compose build --no-cache` + `up -d` → วน `curl /api/health` · เทียบ sha256 ไฟล์ใน `results/` บน `origin/main` กับค่าล่าสุดใน `heartbeat.jsonl` · นับบรรทัด predictions เทียบ `manifest.csv` และหา `request_id` ใน `nginx_access.log` · คำนวณช่วงห่างของ heartbeat commit | ผ่านทุกข้อ (ตัวเลขใน `results/answers/E1-E3.md`) |
+| สแกนความลับ | อ่านค่าจริงของทุก key ใน `.env` ของเครื่องผู้สอบ (ไม่พิมพ์ค่า) แล้ว `git grep -F` ทุก commit ของทุก branch · ค้นรูปแบบ `github_pat_` · `ghp_` · `hf_` · `ak-` · `as-` · `sk-` · ค้นชื่อไฟล์ `.env` · credentials · storage state ในประวัติ | ไม่พบ (พบเฉพาะชื่อ-นามสกุลและ nonce ซึ่งต้องเปิดเผยตามโจทย์) |
+| บิลและ `cost.md` (E1) | 08:09:10Z (หลังปิดเครื่อง 1 ชั่วโมง 1 นาที) `python _tools/modalenv.py _tools/modalcli.py billing report --start 2026-12-19T05:00 --end 2026-12-19T09:00 --resolution h --show-resources --csv` → เก็บเฉพาะแถว `hw-32b-xp4xcb` (12 แถว · LF) → สคริปต์สร้าง `results/cost.md` จาก CSV และ `phase_start_utc` | ยอด **$3.3410** = ผลรวม CSV · ตรงหน้า Usage $3.34 |
+| push ปิดงาน `evidence-live` | `git worktree add` ของ `origin/evidence-live` → คัดลอก `instances_empty.txt` · `vast_billing.csv` · `vast_backcheck.mp4` → commit เดียว → `git push origin evidence-live` (ไม่ force) | `32e8626` |
