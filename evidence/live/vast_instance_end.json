@@ -1,0 +1,24 @@
+{
+ "provider": "modal",
+ "label": "hw-32b-xp4xcb",
+ "app_name": "hw-32b-xp4xcb",
+ "sandbox_name": "hw-32b-xp4xcb",
+ "sandbox_id": "sb-W4gOBDeRLNmMPFIv5ZNvhn",
+ "gpu_request": "L4:2",
+ "num_gpus": 2,
+ "gpus": [
+  "0, NVIDIA L4, 23034 MiB",
+  "1, NVIDIA L4, 23034 MiB"
+ ],
+ "created_utc": "2026-12-19T05:45:23Z",
+ "phase_start_utc": {
+  "train": "2026-12-19T05:49:36Z",
+  "eval": "2026-12-19T06:11:01Z",
+  "serve": "2026-12-19T06:19:24Z",
+  "load": "2026-12-19T06:22:31Z",
+  "failover": "2026-12-19T06:57:54Z",
+  "teardown": "2026-12-19T07:06:12Z"
+ },
+ "end_utc": "2026-12-19T07:07:37Z",
+ "note": "written just before the recorder is stopped and the sandbox is terminated"
+}
