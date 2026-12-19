@@ -438,3 +438,42 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - TC-SYS-5 (build-stamp) ไม่ผ่านเพราะ `tools/stack.sh` ไม่ส่ง `GIT_COMMIT` ให้เว็บ จึงแสดง `dev` · แก้ให้ stack ตั้ง `GIT_COMMIT=f82f000` แล้วรันซ้ำเฉพาะข้อนี้ → ผ่าน · สร้าง GIF ใหม่ · บันทึกเป็นหัวข้อ 9 ของ `test/TEST-REPORT.md` (ไม่แก้ข้อความของทีม)
 - เครื่องของผู้ควบคุมหลับ 08:22–10:10 ระหว่าง T02/T03 (process หยุด ไม่เสียงาน) · แก้ k ใน `calib.json` และบันทึกท้าย `plan/test-32b/REPORT.md`
 - ไม่ commit ภาพ fixture ที่สร้างได้ใหม่ (`test/e2e/fixtures/make_fixtures.py` · `g_make.py` สร้างซ้ำได้) และวิดีโอดิบ/trace ของ Playwright (GIF คือหลักฐาน) · คัดลอกแผนไป `plan/test-32b/` และไฟล์ของ run ไป `agent-team/test-32b/` · คำตอบของแต่ละบล็อกอยู่ใน [`results/answers/D1-D5.md`](results/answers/D1-D5.md)
+
+## ระยะ M + C บน GPU จริง (19 ธ.ค. 2569 12:45–14:08 เวลาไทย · 05:45–07:08 UTC)
+
+### การตัดสินใจของผู้สอบ
+
+- ผู้สอบตอบ **"ทำเลย"** เมื่อถูกถามว่า "อนุมัติให้ผมเปิดเครื่อง GPU แทร็ก B (`hw-32b-xp4xcb`) ไหมครับ" (อนุมัติเปิด Modal Sandbox ที่ใช้ GPU ของแทร็กนี้) · เปิดหลังแทร็ก A ปิดเครื่องแล้ว ตามที่ผู้สอบตัดสินใจ **"ได้ทำทีละข้อ"**
+- ระหว่างรัน ผู้สอบสั่ง **"โอเค ทำต่อเลย เสร็จแล้วบอก"** · ถามเรื่องที่เพื่อนใช้ Modal แบบ Function (`modal run`) ต่างจากเรา (Sandbox) และเรื่องงบที่ผู้สอนประเมินไว้ $5 · ไม่ได้เปลี่ยนแผน
+- ไม่เทรนรอบที่ 2: `acc_all` บน validation ได้ 100.0 ตั้งแต่ epoch 1 และเทรนซ้ำจะเขียนทับ `train-log.csv` ที่ heartbeat บันทึกแล้ว
+
+### สิ่งที่ Claude Code ทำบนเครื่องเช่า (ตาม runbook · ทุกคำสั่งผ่าน `_tools/hwbox.py sh` ของ Modal SDK)
+
+เครื่อง: Modal Sandbox `sb-W4gOBDeRLNmMPFIv5ZNvhn` · App `hw-32b-xp4xcb` · `gpu="L4:2"` · CPU 12 · RAM 48 GB · key (`GH_EVIDENCE_TOKEN` · `HF_TOKEN` · `AI_API_KEY`) ส่งเข้า sandbox ตอนสั่งงานจาก `_private/.env` ไม่ใช้ Modal Secret แบบมีชื่อ และไม่พิมพ์ลง log
+
+| phase (UTC) | คำสั่ง | ผล |
+|---|---|---|
+| `setup` 05:45:23 | `sha256sum /root/recorder.py` (= `954d3c36…4f3a`) แล้ว `setsid nohup python3 recorder.py --nonce xp4xcbpv3r5m --examinee 32b --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE --instance-id sb-W4gOBDeRLNmMPFIv5ZNvhn` เป็นงานแรก (PID 24) | push แรก 05:45:48Z · push ทุก 600 วินาที |
+| `setup` | `python3 ai/train/prepare_data.py` (2 นาที 15 วินาที) · เขียน `results/train/prompt.md` จาก `ai/prompt/system.txt` | train 425 (ใช้ 414) · val 50 · `split.json` `DATA-CARD.md` · sha256 ของ prompt `19f82db1…` ตรงกับ `train-config.json` |
+| `train` 05:49:36 | `python3 ai/train/train.py --gpus 2 --epochs 4 --budget-min 50` | DDP 2 ใบ bf16 · 4.1 วินาทีต่อ step · 208 step · `train_seconds` 1173.4 · เลือก `epoch-4` · ภาพ timelapse 64 ภาพ |
+| `eval` 06:11:01 | แตก zip ชุดลับ (ตรวจ sha256 กับ manifest: `SHA_OK`) · เขียน `secrets/ai_key.env` (chmod 600) · `start.sh c3` (vLLM 2 ตัวพร้อมใน 236 วินาที) · `start.sh nginx c3` · `eval_quality.py val` · `eval_quality.py hidden --model both` · `capture.py videos` | val: Baseline 100.0 · เทรน 100.0 · ชุดลับ 26/26 ทั้ง 2 โมเดล error 0 · ภาพ eval 22 ภาพ · `train.mp4` 0.48 MB `eval.mp4` 0.12 MB สร้างบนเครื่องเช่า |
+| `serve` 06:19:24 | `eval_quality.py order --limit 10` · `hwbox.py tunnel` พอร์ต 8080 · เว็บบนเครื่องผู้สอบ `AI_MODE=gpu` (`GIT_COMMIT=6a20326`) · ส่ง 10 รายการแรกของ `ORDER` ด้วย staff1 · อัด `gpu-e2e.gif` · เขียน `E2E.md` บนเครื่องเช่าจาก `GET /api/results` | สถานะครบ 10/10 (OK 8 · WARN 2) · `request_id` พบใน `nginx_access.log` 10/10 · ตอบจากทั้ง 2 กลุ่ม GPU |
+| `load` 06:22:31 | `loadgen.py --config c1 --setup` · `c2 --setup` · `c3 --setup` (สลับ vLLM ทุกแบบ) · อัด `gpu-load.gif` อัตโนมัติเมื่อ c3 ถึงขั้น N 16 (เว็บส่งชุดละ 5 ใบทุก 3 วินาทีคู่กันให้ตัวนับขยับ) | ความจุ 2 · 64 · 128 · error 0 ทุกขั้น |
+| `failover` 06:57:54 | `failover.py` (64 คน · หยุด 8002 ที่วินาที 30) · `summarize.py` · อัด `gpu-failover.gif` วินาที 25–45 | error 0 · 31 · 0 (31 = สตรีมที่กำลังวิ่งบน 8002) · ผ่าน |
+| `teardown` 07:06:12 | tar `~/hw/results` + `~/hw/logs` กลับ (sha256 ตรง 25 ไฟล์) · `vast_instance_end.json` (ข้อมูล sandbox ไม่มีค่าลับ) · `kill -TERM 24` → `exit on signal 15 final_push=ok lines=664` (07:07:38Z) · ปิด sandbox 07:07:51Z | `instances_empty.txt` (07:08:00Z · ไม่มี sandbox ทำงาน) · วิดีโอย้อนตรวจอัด 07:08–07:09Z (ภายใน 2 นาทีหลังปิด · 53.4 วินาที) |
+
+### ปัญหาที่เจอและการแก้
+
+| ปัญหา | แก้ |
+|---|---|
+| `failover.py` ครั้งแรก (06:57:55Z) หยุดเองที่ preflight ก่อนส่งคำขอโหลด เพราะสคริปต์ของผู้ควบคุมเปิดงานจากเว็บก่อน 4 วินาที งานเว็บค้างบน 8001 `least_conn` จึงส่ง `GET /v1/models` ทั้ง 6 ครั้งไป 8002 | เก็บ log ไว้เป็น `failover_attempt1_preflight_fail.log` · รอคิวงานเว็บว่าง แล้วสั่งใหม่ 07:01:39Z โดยเปิดงานเว็บหลัง preflight ผ่าน · ครั้งแรกไม่มีคำขอใน `loadgen_raw.jsonl` และไม่ได้หยุด GPU (รายละเอียดใน `SERVING.md` หัวข้อ 4) |
+| `eval_quality.py` เตือนว่า `conf_pct` ของ Baseline คงที่ 99 ทุกใบ (K9) | ตรวจ `raw.logprobs`: logprob ของ token ยอดรวมแทบเป็น 0 ทุกตัว เป็นค่าจริงจาก vLLM · โมเดลที่เทรนกระจาย 31–98 · บันทึกใน `COMPARE.md` |
+| `hwbox.py sh` ล้มเมื่อตัดข้อความไทยด้วย `cut -c` (ตัดกลาง UTF-8) | แสดงไฟล์โดยไม่ตัด |
+
+### หลังปิดเครื่อง (บนเครื่องผู้สอบ)
+
+- แตก `results_b.tar.gz` · ตรวจ sha256 ทั้ง 25 ไฟล์ (รวม `adapter.tar.gz`) กับค่าล่าสุดใน `heartbeat.jsonl` ของ `evidence-live` → ตรงทุกไฟล์ · คัดลอกลง `hw/results/` ไม่แก้ไฟล์ · `weights/` ไม่ commit (แนบ Release `hw-final`) · `loadgen_raw.jsonl` 6.7 MB ไม่ต้องบีบอัด
+- คำนวณซ้ำจากข้อมูลดิบด้วยสคริปต์อิสระ: ตัวชี้วัดบน validation และค่าทุกขั้นใน `summary.json` ตรงทั้งหมด · จำนวน error ของ failover ตรง
+- ผู้ควบคุมดูภาพชุดลับครบ 26 ใบด้วยตา (อ่านเลขที่ วันที่ ยอดรวมจากภาพ เทียบกับ `predictions.jsonl`) ไม่พบใบที่ตอบผิด จึงไม่ระบุ `id` ใน `COMPARE.md` (ไม่เดาให้ครบ 3 `id`) · ภาพชุดลับไม่ commit
+- เขียน `results/train/COMPARE.md` (M4) · `results/serving/SERVING.md` (C5) · `results/answers/M1-M4.md` · `C1-C5.md` · เว็บบนเครื่องผู้สอบกลับเป็นโหมดจำลอง
+- ค่าเช่าจากหน้า Usage ของ Modal ตอนอัดวิดีโอย้อนตรวจ: **$3.34** (ยอดจริงจาก `modal billing report` export หลังปิดเครื่อง ≥ 1 ชั่วโมง ไปอยู่ใน `results/cost.md`)

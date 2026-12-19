@@ -1,0 +1,48 @@
+{
+  "tag": "hw-32b-xp4xcb",
+  "t0_utc": "2026-12-19T07:01:45.452Z",
+  "stop_utc": "2026-12-19T07:02:15.453Z",
+  "restart_utc": "2026-12-19T07:03:19.401Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 64,
+  "config": "failover",
+  "run": 1,
+  "capacity_c3": 128,
+  "n_users_rule": "max(1, floor(capacity_c3 * 0.5))",
+  "model": "invoiceflow-lora",
+  "duration_s": 90.0,
+  "stop_at_s": 30.0,
+  "stop_offset_s": 30.001,
+  "stop_cmd": "bash /root/hw/app/ai/serve/start.sh kill gpu1",
+  "stop_done_utc": "2026-12-19T07:02:15.933Z",
+  "stop_exit_code": 0,
+  "stop_output": "{\"ts\":\"2026-12-19T07:02:15.505Z\",\"tag\":\"hw-32b-xp4xcb\",\"src\":\"start.sh\",\"msg\":\"sent SIGKILL port=8002 gpu=1 pgid=9930\"}\n{\"ts\":\"2026-12-19T07:02:15.930Z\",\"tag\":\"hw-32b-xp4xcb\",\"src\":\"start.sh\",\"msg\":\"stopped port=8002 gpu=1\"}",
+  "still_up_after_stop": [],
+  "end_utc": "2026-12-19T07:03:19.393Z",
+  "gpu1_memory": {
+    "samples": 94,
+    "mem_before_stop_mib": 19536,
+    "mem_min_after_stop_mib": 5,
+    "drop_utc": "2026-12-19T07:02:16.467Z",
+    "drop_offset_s": 1.014,
+    "drop_to_mib": 5
+  },
+  "counts": {
+    "errors_0_30": 0,
+    "errors_30_40": 31,
+    "errors_40_90": 0,
+    "stream_broken_0_30": 0,
+    "stream_broken_30_40": 31,
+    "stream_broken_40_90": 0,
+    "requests_0_30": 393,
+    "requests_30_40": 183,
+    "requests_40_90": 517,
+    "requests_outside": 0,
+    "pass": true
+  },
+  "restart_cmd": "bash /root/hw/app/ai/serve/start.sh start 8002",
+  "restart_exit_code": 0,
+  "restart_done_utc": "2026-12-19T07:05:00.130Z"
+}

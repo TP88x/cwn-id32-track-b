@@ -1,0 +1,116 @@
+{
+  "tag": "hw-32b-xp4xcb",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 1173.4,
+  "best_epoch": 4,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "1b401388b3b6f7ac41cc5fef4b7af31fd5d61e176c1649c2d982563c903e1672",
+      "bytes": 64444864
+    }
+  ],
+  "base_model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "method": "lora",
+  "adapter_name": "invoiceflow-lora",
+  "selected_checkpoint": "epoch-4",
+  "selection": "validation only: max acc_all, then min val_loss, then earlier epoch",
+  "val_best": {
+    "epoch": 4,
+    "step": 208,
+    "val_loss": 0.017941365783120233,
+    "acc_all": 100.0,
+    "acc_invoice_no": 100.0,
+    "acc_invoice_date": 100.0,
+    "acc_gross": 100.0,
+    "json_fail": 0
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 52,
+      "partial": false,
+      "steps_in_epoch": 52,
+      "train_loss_mean": 0.049717589290719184,
+      "train_loss_last": 0.03366203635194677,
+      "val_loss": 0.02487768846403089,
+      "acc_all": 100.0,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "json_fail": 0,
+      "val_seconds": 77.0
+    },
+    {
+      "epoch": 2,
+      "step": 104,
+      "partial": false,
+      "steps_in_epoch": 52,
+      "train_loss_mean": 0.024201996173024765,
+      "train_loss_last": 0.012071864711548629,
+      "val_loss": 0.020181403132344407,
+      "acc_all": 100.0,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "json_fail": 0,
+      "val_seconds": 76.3
+    },
+    {
+      "epoch": 3,
+      "step": 156,
+      "partial": false,
+      "steps_in_epoch": 52,
+      "train_loss_mean": 0.017387327734721916,
+      "train_loss_last": 0.02093513510062455,
+      "val_loss": 0.018432138757862183,
+      "acc_all": 100.0,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "json_fail": 0,
+      "val_seconds": 76.3
+    },
+    {
+      "epoch": 4,
+      "step": 208,
+      "partial": false,
+      "steps_in_epoch": 52,
+      "train_loss_mean": 0.014000383476351868,
+      "train_loss_last": 0.009537988088511353,
+      "val_loss": 0.017941365783120233,
+      "acc_all": 100.0,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "json_fail": 0,
+      "val_seconds": 76.0
+    }
+  ],
+  "adapter_files": [
+    {
+      "name": "README.md",
+      "sha256": "e28cde172755db5b3567f3a6acfb69141e28e11529207260c4969ee58e12e1ae",
+      "bytes": 5204
+    },
+    {
+      "name": "adapter_config.json",
+      "sha256": "f191e28983da35074c7e659afde9c8be5caf6d1af5ec97f38dfe4c12285a1998",
+      "bytes": 1205
+    },
+    {
+      "name": "adapter_model.safetensors",
+      "sha256": "e574558004c94bd09f5c7c18066740d5be27c703dac90196a3f818a2ba0c11ff",
+      "bytes": 69788264
+    }
+  ],
+  "image_size": 1280,
+  "max_tokens": 256,
+  "system_prompt_sha256": "19f82db1a373ef02813a85d07f07f3520c7b86ee98d5eb3be0ad8464b082fa5a",
+  "gpus": 2,
+  "stopped_early": false,
+  "stop_reason": null,
+  "script_seconds": 1207.2,
+  "created_utc": "2026-12-19T06:09:44.148Z",
+  "dry_run": false
+}

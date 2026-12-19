@@ -1,0 +1,164 @@
+{
+  "tag": "hw-32b-xp4xcb",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "method": "lora",
+  "seed": 3764752060,
+  "epochs": 4,
+  "batch_size": 8,
+  "learning_rate": 0.0002,
+  "image_size": 1280,
+  "lora_rank": 16,
+  "gpus": 2,
+  "selected_checkpoint": "epoch-4",
+  "base_model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "adapter_name": "invoiceflow-lora",
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "lora_on_vision_tower": false,
+  "micro_batch_size": 2,
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0.0,
+  "lr_scheduler": "linear warmup + cosine",
+  "warmup_ratio": 0.05,
+  "max_grad_norm": 1.0,
+  "dtype": "bfloat16",
+  "gradient_checkpointing": true,
+  "attn_implementation": "sdpa",
+  "loss": "cross-entropy on the assistant answer only (7-key JSON + <|im_end|>), token-weighted over the step",
+  "max_tokens": 256,
+  "temperature": 0,
+  "jpeg_quality": 90,
+  "system_prompt_file": "/root/hw/app/ai/prompt/system.txt",
+  "system_prompt_sha256": "19f82db1a373ef02813a85d07f07f3520c7b86ee98d5eb3be0ad8464b082fa5a",
+  "user_text": "Read this invoice and return the JSON object.",
+  "selection": "validation only: max acc_all, then min val_loss, then earlier epoch",
+  "val_metric": "acc_all (problem 03 section 6) on split validation, greedy decoding",
+  "dataset": "katanaml-org/invoices-donut-data-v1",
+  "dataset_revision": "d2cde298e79c94fb05bc320999deb4b7889b0464",
+  "train_rows": 425,
+  "train_rows_used": 414,
+  "train_rows_skipped": [
+    {
+      "id": "invoice_105",
+      "issues": [
+        "missing:invoice_no"
+      ]
+    },
+    {
+      "id": "invoice_163",
+      "issues": [
+        "missing:gross"
+      ]
+    },
+    {
+      "id": "invoice_240",
+      "issues": [
+        "not_money:gross"
+      ]
+    },
+    {
+      "id": "invoice_27",
+      "issues": [
+        "missing:net"
+      ]
+    },
+    {
+      "id": "invoice_277",
+      "issues": [
+        "not_money:gross"
+      ]
+    },
+    {
+      "id": "invoice_294",
+      "issues": [
+        "not_money:gross"
+      ]
+    },
+    {
+      "id": "invoice_439",
+      "issues": [
+        "missing:vat"
+      ]
+    },
+    {
+      "id": "invoice_440",
+      "issues": [
+        "missing:client"
+      ]
+    },
+    {
+      "id": "invoice_467",
+      "issues": [
+        "missing:net",
+        "missing:vat",
+        "missing:gross"
+      ]
+    },
+    {
+      "id": "invoice_54",
+      "issues": [
+        "missing:seller"
+      ]
+    },
+    {
+      "id": "invoice_67",
+      "issues": [
+        "missing:seller"
+      ]
+    }
+  ],
+  "val_rows": 50,
+  "epochs_planned": 4,
+  "budget_min": 50.0,
+  "reserve_min": 3.0,
+  "world_size": 2,
+  "device": "cuda:0",
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "PIL": "13.0.0",
+    "matplotlib": "3.11.2",
+    "gpus": [
+      "NVIDIA L4",
+      "NVIDIA L4"
+    ]
+  },
+  "backend": {
+    "backend": "qwen3-vl-lora",
+    "model_class": "Qwen3VLForConditionalGeneration",
+    "lora_modules": 196,
+    "trainable_params": 17432576,
+    "total_params": 2144964608,
+    "dtype": "bfloat16"
+  },
+  "smoke": false,
+  "dry_run": false,
+  "started_utc": "2026-12-19T05:50:01.366Z",
+  "grad_accum_steps": 2,
+  "steps_per_epoch": 52,
+  "total_steps_planned": 208,
+  "warmup_steps": 10,
+  "epochs_completed": 4,
+  "steps_completed": 208,
+  "stopped_early": false,
+  "stop_reason": null,
+  "finished_utc": "2026-12-19T06:09:38.606Z",
+  "train_seconds": 1173.4,
+  "selected_checkpoint_path": "/root/hw/results/train/weights/adapter"
+}
