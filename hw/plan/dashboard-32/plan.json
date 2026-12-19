@@ -1,0 +1,274 @@
+{
+ "name": "dashboard-32",
+ "goal": "สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย",
+ "created": "2026-12-19T01:26:54+07:00",
+ "max_agents": 6,
+ "accounts": [
+  {
+   "account": "cyolo1",
+   "kind": "cyolo",
+   "logged_in": true,
+   "plan": "free",
+   "session_used": 89.0,
+   "session_reset": "2026-12-19T20:56:00+07:00",
+   "week_used": 89.0,
+   "week_reset": null,
+   "at": "2026-12-19T01:26:19+07:00",
+   "cap_week": 100,
+   "headroom_session": 11.0,
+   "headroom_week": 11.0,
+   "headroom": 11.0,
+   "expires": "2026-12-26T01:26:52+07:00",
+   "hours_left": 168.0,
+   "use_first": 0.125,
+   "score": 11.9,
+   "slots": 1
+  },
+  {
+   "account": "cyolo2",
+   "kind": "cyolo",
+   "logged_in": true,
+   "plan": "free",
+   "session_used": 0,
+   "session_reset": null,
+   "week_used": 3.0,
+   "week_reset": "2027-01-17T21:35:00+07:00",
+   "at": "2026-12-19T01:26:23+07:00",
+   "cap_week": 100,
+   "headroom_session": 100,
+   "headroom_week": 97.0,
+   "headroom": 97.0,
+   "expires": "2027-01-17T21:35:00+07:00",
+   "hours_left": 716.1,
+   "use_first": 0.032,
+   "score": 40.7,
+   "slots": 3
+  },
+  {
+   "account": "yolo1",
+   "kind": "yolo",
+   "logged_in": true,
+   "plan": "default",
+   "session_used": 0.0,
+   "session_reset": null,
+   "week_used": 10.0,
+   "week_reset": null,
+   "at": "2026-12-19T01:26:48+07:00",
+   "cap_week": 100,
+   "headroom_session": 100,
+   "headroom_week": 90.0,
+   "headroom": 90.0,
+   "expires": "2026-12-26T01:26:52+07:00",
+   "hours_left": 168.0,
+   "use_first": 0.125,
+   "score": 43.5,
+   "slots": 3
+  },
+  {
+   "account": "yolo2",
+   "kind": "yolo",
+   "logged_in": true,
+   "plan": "default",
+   "session_used": 94.0,
+   "session_reset": null,
+   "week_used": 19.0,
+   "week_reset": null,
+   "at": "2026-12-19T01:26:50+07:00",
+   "cap_week": 100,
+   "headroom_session": 6.0,
+   "headroom_week": 81.0,
+   "headroom": 6.0,
+   "expires": "2026-12-26T01:26:52+07:00",
+   "hours_left": 168.0,
+   "use_first": 0.125,
+   "score": 9.9,
+   "slots": 1
+  }
+ ],
+ "notes": [],
+ "calib_k": {
+  "yolo": 0.7477,
+  "review": 0.4846,
+  "cyolo": 0.1804,
+  "debate": 0.3463,
+  "*": 0.6161,
+  "best_of": 0.0872
+ },
+ "critical_path": [
+  "D01",
+  "D02",
+  "D06"
+ ],
+ "rank": {
+  "D06": 1.5,
+  "D02": 3.0,
+  "D03": 3.0,
+  "D04": 2.1,
+  "D05": 2.1,
+  "D01": 4.5
+ },
+ "peak_agents": 5,
+ "rounds": [
+  {
+   "t_min": 0.0,
+   "start": [
+    "D01"
+   ]
+  },
+  {
+   "t_min": 9.3,
+   "start": [
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ]
+  },
+  {
+   "t_min": 18.7,
+   "start": [
+    "D06"
+   ]
+  }
+ ],
+ "assign": {
+  "D01": {
+   "id": "D01",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 34.5,
+     "need": 1.5,
+     "why": "yolo1 34.5 (U=0.125 F=0.005 S=0.961 S=1.0 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.0,
+   "end": 0.15577083333333333,
+   "dur_base_h": 0.2083,
+   "k": 0.7477,
+   "status": "planned",
+   "score": 34.5
+  },
+  "D02": {
+   "id": "D02",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 28.9,
+     "need": 1.5,
+     "why": "yolo1 28.9 (U=0.125 F=0.005 S=0.922 S=0.667 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.15577083333333333,
+   "end": 0.31154166666666666,
+   "dur_base_h": 0.2083,
+   "k": 0.7477,
+   "status": "planned",
+   "score": 28.9
+  },
+  "D03": {
+   "id": "D03",
+   "skill": "review",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 25.0,
+     "need": 1.5,
+     "why": "yolo1 25.0 (U=0.125 F=0.005 S=0.883 S=0.667 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    },
+    {
+     "role": "reviewer",
+     "account": "cyolo2",
+     "score": 23.1,
+     "need": 0.45,
+     "why": "cyolo2 23.1 (U=0.032 F=0.002 S=0.988 S=0.467 L=0.0) · 0.45M ≈ 5ชม. 1.17% / สัปดาห์ 0.15% · อันดับ 2 cyolo1 13.7",
+     "alts": [
+      "cyolo1 13.7"
+     ]
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.15577083333333333,
+   "end": 0.30216041666666665,
+   "dur_base_h": 0.3021,
+   "k": 0.4846,
+   "status": "planned",
+   "score": 25.0
+  },
+  "D04": {
+   "id": "D04",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 18.4,
+     "need": 0.6,
+     "why": "yolo1 18.4 (U=0.125 F=0.002 S=0.867 S=0.467 L=0.667) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2% · อันดับ 2 yolo2 12.7",
+     "alts": [
+      "yolo2 12.7"
+     ]
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.15577083333333333,
+   "end": 0.21807916666666666,
+   "dur_base_h": 0.0833,
+   "k": 0.7477,
+   "status": "planned",
+   "score": 18.4
+  },
+  "D05": {
+   "id": "D05",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo2",
+     "score": 12.7,
+     "need": 0.6,
+     "why": "yolo2 12.7 (U=0.125 F=0.002 S=0.044 S=0.467 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "alts": []
+    }
+   ],
+   "account": "yolo2",
+   "start": 0.15577083333333333,
+   "end": 0.21807916666666666,
+   "dur_base_h": 0.0833,
+   "k": 0.7477,
+   "status": "planned",
+   "score": 12.7
+  },
+  "D06": {
+   "id": "D06",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 22.5,
+     "need": 1.5,
+     "why": "yolo1 22.5 (U=0.125 F=0.006 S=0.828 S=0.333 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.31154166666666666,
+   "end": 0.4673125,
+   "dur_base_h": 0.2083,
+   "k": 0.7477,
+   "status": "planned",
+   "score": 22.5
+  }
+ }
+}

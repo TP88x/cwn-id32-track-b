@@ -374,3 +374,38 @@ Claude Code ถามว่าจะเปิดเครื่องจริ�
 ### ผล
 
 ไม่ต้องแก้โค้ดของแทร็ก B · ข้อสังเกตสำหรับระยะ M: เทรน 4 epoch ใช้ราว 26 นาที (อยู่ในงบ 55 นาที) · การสลับ c1 → c2 → c3 ในระยะ `load` ต้องเผื่อเวลาเปิด vLLM ใหม่ครั้งละราว 2 นาที
+
+## Live Training Dashboard + timelapse (19 ธ.ค. 2569 01:27–10:20)
+
+### การตัดสินใจของผู้สอบ
+
+Claude Code ถามว่าจะให้ทีม AI เขียน Dashboard + ตัวจับ timelapse ก่อนเปิดเครื่องจริงไหม · ผู้สอบตอบ **"ไปต่อ"** แล้วสั่ง **"โอเค เสร็จแล้วบอก ทำต่อยาวๆ"**
+
+### พรอมต์ที่ใช้
+
+ผู้ควบคุม (Claude Code) เขียนแผน `dashboard-32` 6 บล็อก (D01–D06) ให้ dag-planner + agent-team รันใน container `multi-account`
+พรอมต์เต็มของทุกบล็อก (รวมบรรทัด "เขียนเฉพาะ" ที่ผู้ควบคุมเติมหลัง export) อยู่ใน [`plan/dashboard-32/graph.json`](plan/dashboard-32/graph.json) · เป้าหมายรวมของแผน (ช่อง `goal` ใน [`plan/dashboard-32/blocks.json`](plan/dashboard-32/blocks.json)):
+
+<details><summary>goal ของแผน dashboard-32</summary>
+
+```text
+สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel ... (ต่อในไฟล์ blocks.json)
+```
+</details>
+
+| บล็อก | งาน | บัญชี | ผล |
+|---|---|---|---|
+| D01 | probe + sources + collector/server | yolo1 (opus/high) | ok |
+| D02 | หน้า dashboard 1280x720 4 ช่อง | yolo1 (sonnet/medium) | ok |
+| D03 | จับ timelapse ทุก 20 วินาที + ส่งขึ้นเครื่องเช่า + ทำ mp4 | yolo1 เขียน · **cyolo2 (Codex) ตรวจ** | APPROVED รอบ 1 |
+| D04 | ช่อง 1: ภาพหน้า Modal + เบลอข้อมูลส่วนตัว | yolo1 | ok |
+| D05 | อัดหน้าเว็บเป็น GIF (ฉาก GPU) | yolo1 | ok |
+| D06 | ทดสอบรวม + คู่มือรันจริง | yolo1 | ok · pytest 38 ผ่าน |
+
+ระหว่าง D03 ผู้ควบคุมส่งข้อความบนบอร์ดถึง D06: "ไฟล์ชั่วคราว `.part` ต้องไม่อยู่ในโฟลเดอร์ evidence ให้ย้ายไป `/root/.dash_tmp/` และเพิ่ม test"
+
+### สิ่งที่ผู้ควบคุมทำหลัง run
+
+- เวลาจริงของ D06 รวมช่วงที่เครื่องผู้ควบคุมเข้า Modern Standby 02:10–08:12 · แก้ k ของ yolo ใน calib.json ให้หักช่วงหลับ (บันทึกท้าย `plan/dashboard-32/REPORT.md`)
+- ทดสอบกับ **Modal sandbox จริงแบบไม่มี GPU** (app `hw-probe` ชื่อ `dash-test` · รัน `fake_run.py` ใน sandbox · ปิดแล้ว): collector อ่าน phase/GPU/evidence sha ได้ · จับภาพ `train_` 10 ภาพ `eval_` 3 ภาพ อัปโหลดครบ `late=0` · `capture.py videos` **ล้ม** `TypeError: 'float' object cannot be interpreted as an integer` → แก้ `ModalSource._exec` ให้ส่ง `timeout` เป็น int → ได้ `train.mp4` 0.17 MB · `eval.mp4` 0.07 MB บนเครื่องเช่า · GIF 8 วินาที 960 px 2.4 MB
+- เพิ่มหัวข้อ "รันบน Windows" ใน `app/dashboard/README.md` · คัดลอกโค้ดเข้า `app/dashboard/` ของทั้ง 2 repo · แผน/ผล run ที่ `plan/dashboard-32/` และ `agent-team/dashboard-32/`

@@ -1,0 +1,94 @@
+{
+ "name": "dashboard-32",
+ "goal": "สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย",
+ "blocks": [
+  {
+   "id": "D01",
+   "title": "probe + sources + collector/server",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "dashboard/collector.py",
+   "done": "python3 dashboard/probe.py --hw-dir <dir> --evidence-dir <dir> พิมพ์ JSON 1 ก้อน (utc · phase · evidence_sha · gpus[] · train[] · val[] · eval{} · errors[]) แม้ไม่มี nvidia-smi หรือไม่มีไฟล์ · python3 dashboard/collector.py --source local ... --port 8790 เปิด http://127.0.0.1:8790/ ได้ /state.json อัปเดตทุก ≤ 5 วินาที · มี test ใน dashboard/tests/ ผ่านด้วย python3 -m pytest dashboard/tests -q",
+   "detail": "dashboard/probe.py = สคริปต์เดียวที่รันบนเครื่องเช่า (ไลบรารีมาตรฐานเท่านั้น · ส่งเข้าไปด้วย sb.exec('python3','-c',source) ทั้งไฟล์ · รับ argv) อ่านทุกอย่างในหัวข้อ goal แล้วพิมพ์ JSON: train/val ย่อให้ ≤ 400 จุด (เก็บจุดแรก จุดสุดท้าย และกระจายเท่า ๆ กัน) · eval นับต่อไฟล์ (val_predictions · baseline · predictions โดยดูทั้งชื่อจริงและ .partial ใช้ไฟล์ที่มีบรรทัดมากกว่า): done · errors (status != 200 หรือ error ไม่ว่าง) · per_upstream {x_upstream: n} · total (val = จำนวน val ใน /root/hw/results/train/split.json ถ้าอ่านได้ · hidden = จำนวนแถว manifest.csv) · ทุกส่วนที่อ่านไม่ได้ใส่ null และเพิ่มข้อความใน errors[] ไม่ throw · dashboard/sources.py: class LocalSource(hw_dir, evidence_dir) รัน probe เป็น subprocess และ put_file(bytes, remote_path) เขียนไฟล์ในเครื่อง · class ModalSource(app_name, sandbox_name) ใช้ API ใน goal (exec probe ด้วย timeout 30 วินาที · put_file ผ่าน stdin base64 · run(cmd) คืน (rc, stdout)) · dashboard/collector.py: argparse (--source local|modal · --hw-dir · --evidence-dir · --app · --sandbox · --tag · --nonce · --label · --port 8790 · --interval 5) วนเรียก probe ทุก interval ใน thread แยก เขียน state ในหน่วยความจำ + dashboard/run/state.json (atomic) · เพิ่ม collected_utc · probe_ms · tag · nonce · label · HTTP server (http.server ของไลบรารีมาตรฐาน · bind 127.0.0.1 เท่านั้น) ส่ง dashboard/static/* · /state.json · /panel1.jpg (จาก dashboard/run/panel1.jpg ถ้ามี) · probe ล้มติดกันให้ state มี stale=true และเก็บข้อความ error ล่าสุด · dashboard/fake_run.py: จำลองเครื่องเช่าในโฟลเดอร์ (--root) เขียน PHASE · train-log/val-log ที่โตขึ้นทุก 2 วินาที · jsonl ของ eval ที่โต · manifest.csv 200 แถว · git repo evidence ที่ commit ทุก 30 วินาที · ใช้ทดสอบทุกบล็อก",
+   "timeout": 2700
+  },
+  {
+   "id": "D02",
+   "title": "หน้า dashboard 1280x720 4 ช่อง",
+   "size": "M",
+   "depends_on": [
+    "D01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "dashboard/static/index.html",
+   "done": "เปิด http://127.0.0.1:8790/ ด้วย Playwright viewport 1280x720 แล้วเห็นครบ 4 ช่อง + มุมจอ ไม่มี scrollbar ไม่มี error ใน console · ภาพตัวอย่าง dashboard/run/sample.jpg (จาก fake_run ช่วง train) และ sample_eval.jpg (ช่วง eval) · JPEG q70 ≤ 150 KB",
+   "detail": "HTML/CSS/JS ล้วนใน dashboard/static/ (index.html · app.js · style.css) · พื้นเข้ม ตัวอักษรอ่านได้ในภาพ JPEG q70 · fetch /state.json ทุก 2 วินาที · ช่อง 1 ซ้ายบน 'Rented machine (Modal)': แสดง /panel1.jpg ถ้ามี (ภาพจาก D04) ไม่งั้นแสดงการ์ดจาก state.machine (app · sandbox id · GPU · uptime · ราคา/ชม. ประมาณ) · ช่อง 2 ขวาบน 'nvidia-smi': แถบ util % และหน่วยความจำ used/total ของ GPU 0 และ 1 พร้อมตัวเลข · ช่อง 3 ซ้ายล่าง: กราฟ canvas วาดเอง train_loss ตาม step · val_loss ตาม step ของ epoch · val_metric แกนขวา · ป้าย epoch ล่าสุด · ช่อง 4 ขวาล่าง 'Eval progress': ต่อไฟล์ (validation · baseline · trained) แถบ done/total · errors · จำนวนต่อ upstream · ช่วง train ให้แสดง epoch/step ล่าสุดและเวลาที่ผ่านไปของช่วง train แทนถ้ายังไม่มี eval · มุมขวาบน: นาฬิกา UTC ถึงวินาที (นาฬิกาของเครื่องเรา อัปเดตทุก 1 วินาที) · nonce · label · phase (ตัวใหญ่ มีสี) · evidence sha สั้น · ถ้า state stale > 15 วินาทีให้ขึ้นแถบเตือนสีแดง · ห้ามใช้ CDN/ฟอนต์ภายนอก",
+   "timeout": 2700
+  },
+  {
+   "id": "D03",
+   "title": "จับ timelapse ทุก 20 วินาที + ส่งขึ้นเครื่องเช่า + ทำ mp4",
+   "size": "M",
+   "depends_on": [
+    "D01"
+   ],
+   "skill": "review",
+   "difficulty": 3,
+   "output": "dashboard/capture.py",
+   "done": "รันกับ fake_run + collector 3 นาทีแล้วได้ภาพ train_0001.jpg… ต่อเนื่อง ห่างกัน 20±2 วินาที ทุกภาพกว้าง 1280 q≤70 ≤ 150 KB · ภาพถูกคัดลอกไปที่ <evidence>/evidence/live/timelapse/frames/ ภายใน 60 วินาที · dashboard/run/capture_log.csv มีทุกภาพ · python3 dashboard/capture.py videos ... สร้าง train.mp4 eval.mp4 ตามคำสั่ง ffmpeg ใน README ได้ · test ผ่าน · ผู้ตรวจ (อีกค่าย) ตรวจเพิ่ม: ไม่มี secret/storage state ถูกเขียนลง app/ หรือ log · จังหวะ 20 วินาทีไม่ drift · การใช้ Modal SDK ตรงกับ API ใน goal · probe.py ไม่ throw เมื่อไฟล์ไม่มีหรือมีบรรทัดครึ่ง · collector bind 127.0.0.1",
+   "detail": "Playwright python (sync) chromium headless viewport 1280x720 เปิด dashboard (--url http://127.0.0.1:8790/) ค้างไว้ 1 หน้า · ทุก 20 วินาทีตามนาฬิกาจริง (ไม่สะสม drift: กำหนดเวลาเป้าหมายเป็น t0 + 20k) อ่าน phase จาก /state.json · จับเฉพาะ phase train และ eval (--phases) · ชื่อ {phase}_{n:04d}.jpg โดย n ต่อจากภาพที่มีอยู่แล้วในโฟลเดอร์ local (กันชื่อซ้ำหลังรีสตาร์ต) · JPEG quality 70 ถ้าเกิน 150 KB ลด quality ทีละ 5 ถึงขั้นต่ำ 40 · เก็บ local ที่ --frames-dir · ส่งขึ้นเครื่องเช่าด้วย Source.put_file ไปที่ /root/evidence/evidence/live/timelapse/frames/<ชื่อ> ใน thread/คิวแยก (ไม่ให้การส่งช้าทำให้พลาดรอบจับภาพ) ลองใหม่ได้ภายใน 60 วินาทีจากเวลาจับ ถ้าเกินให้บันทึก late · log CSV: name,phase,taken_utc,uploaded_utc,bytes,quality,upload_ok,late · subcommand videos: รัน ffmpeg บนเครื่องเช่าผ่าน Source.run (cd /root/evidence/evidence/live/timelapse && ffmpeg -y -framerate 1 -i frames/train_%04d.jpg -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p train.mp4 และ eval เหมือนกัน) ถ้าไฟล์ > 10 MB ทำใหม่ด้วย -crf 32 · ข้าม phase ที่ไม่มีภาพ · ใช้ args เดียวกับ collector สำหรับเลือก Source (--source local|modal …) · หยุดด้วย Ctrl-C แล้วรอคิวส่งให้หมด",
+   "timeout": 2700,
+   "worker": "yolo",
+   "max_rounds": 2
+  },
+  {
+   "id": "D04",
+   "title": "ช่อง 1: ภาพหน้า Modal + เบลอข้อมูลส่วนตัว",
+   "size": "S",
+   "depends_on": [
+    "D01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "dashboard/panel1.py",
+   "done": "python3 dashboard/panel1.py --url <หน้าใดก็ได้> --storage-state <ไฟล์> --once ได้ dashboard/run/panel1.jpg ขนาด 620x330 ที่อีเมล ยอดเงิน และข้อความคล้าย key ถูกเบลอ (ทดสอบกับหน้า HTML ทดสอบใน dashboard/tests/ ที่มีอีเมล $12.34 และ token ปลอม) · ไม่มี --storage-state ก็ยังได้ภาพการ์ดสำรองจาก state.machine · login_state.py มี",
+   "detail": "แทนช่อง Vast.ai Instances ของ README ด้วยหน้า Modal (เช่น https://modal.com/apps/<workspace>/main/deployed/<app> หรือหน้า app ที่ผู้ใช้ให้ URL) · Playwright context ใช้ storage_state จาก path ที่ผู้ใช้ให้ (อยู่นอก repo · ห้ามคัดลอก/พิมพ์เนื้อหา) · ก่อนจับภาพทุกครั้งฉีด CSS + JS: blur(6px) ทุก element ที่ข้อความตรง regex อีเมล · ยอดเงิน (\\$ ?[0-9][0-9,]*(\\.[0-9]+)?) · สตริงยาวคล้าย key (ak-/as-/tok/sk-/github_pat_/hf_ หรือ [A-Za-z0-9_-]{32,}) · และ selector เพิ่มจาก --blur-selector (ซ้ำได้) · จับภาพทุก 60 วินาที (--interval) ย่อเป็น 620x330 JPEG q70 เขียน atomic ที่ dashboard/run/panel1.jpg · ล้มเหลวให้คงภาพเก่าและ log · dashboard/login_state.py: เปิด chromium แบบมีหน้าจอ ให้ผู้ใช้ล็อกอินเอง แล้วกด Enter ใน terminal เพื่อบันทึก storage state ไปที่ path ที่ให้ (บอกให้เก็บใน _private) · ห้ามล็อกอินแทนผู้ใช้",
+   "timeout": 1200
+  },
+  {
+   "id": "D05",
+   "title": "อัดหน้าเว็บเป็น GIF (ฉาก GPU)",
+   "size": "S",
+   "depends_on": [
+    "D01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "dashboard/gifrec.py",
+   "done": "python3 dashboard/gifrec.py --url http://127.0.0.1:8790/ --seconds 12 --out /tmp/x.gif ได้ GIF 10 fps กว้าง 960 ยาว ≤ 20 วินาที ≤ 3 MB · มีโหมด --login สำหรับเว็บของการบ้าน (ใช้บัญชีทดสอบตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 2) · test ผ่าน",
+   "detail": "Playwright record_video (viewport 1280x720 · record_video_size 1280x720) เปิด --url ค้างตาม --seconds (สูงสุด 20) · มี hook --steps <ไฟล์ .py ที่มี def run(page)> สำหรับฉากที่ต้องคลิก/อัปโหลด (เช่น ส่ง 10 รายการ) · แปลง webm → GIF ด้วย ffmpeg 2 ขั้น (palettegen/paletteuse) fps 10 กว้าง 960 · ถ้าเกิน 3 MB ลด max_colors 256→128→64 แล้วลด fps เป็น 8 · พิมพ์ขนาด ความยาว และ fps ของผล · --login: เปิด /login ของเว็บแล้วเข้าด้วย username/password จาก --user/--password-env (อ่านรหัสจาก env ไม่รับรหัสบน argv)",
+   "timeout": 1200
+  },
+  {
+   "id": "D06",
+   "title": "ทดสอบรวม + คู่มือรันจริง",
+   "size": "M",
+   "depends_on": [
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "exclusive": true,
+   "output": "dashboard/README.md",
+   "done": "รัน fake_run + collector + capture + panel1(การ์ดสำรอง) พร้อมกัน 4 นาที ผ่าน phase setup→train→eval แล้วได้ภาพ train_ และ eval_ ครบตามเกณฑ์ D03 · capture.py videos ได้ train.mp4/eval.mp4 ≤ 10 MB · pytest ผ่านทั้งหมด · README.md (ไทย) มีขั้นตอนรันกับ Modal จริงทีละคำสั่ง",
+   "detail": "บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · README.md: ติดตั้ง (pip install playwright · playwright install chromium) · คำสั่งเปิด collector/capture/panel1 แบบ --source modal --app <ป้ายเครื่อง> --sandbox <ป้ายเครื่อง> · ลำดับเวลา (เปิดก่อนเข้า phase train · ปิดหลังจบ eval · สั่ง videos ก่อน teardown) · วิธีตรวจว่าภาพไปถึงเครื่องเช่า · ข้อห้ามเรื่อง secret · ใส่ผลทดสอบรวมจริง (จำนวนภาพ ช่วงห่าง ขนาด) ท้าย README",
+   "timeout": 2700
+  }
+ ]
+}

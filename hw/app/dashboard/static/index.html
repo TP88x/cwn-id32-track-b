@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Live Training Dashboard</title>
+<meta name="viewport" content="width=1280">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header id="top">
+  <div class="ttl"><div class="h1">LIVE TRAINING DASHBOARD</div><div class="sub"><span id="label">-</span> &middot; nonce <b id="nonce">-</b></div></div>
+  <div class="mid"><div id="phase" class="phase p-none">-</div><div class="sub">evidence <b id="sha">-</b></div></div>
+  <div class="clk"><div id="clock">--:--:--</div><div class="sub">UTC <span id="date">----------</span></div></div>
+</header>
+<div id="stale" class="stale" hidden>STALE &mdash; no fresh state</div>
+<main>
+  <section id="p1"><h2>Rented machine (Modal)</h2><div class="body" id="p1body"></div></section>
+  <section id="p2"><h2>nvidia-smi</h2><div class="body" id="p2body"></div></section>
+  <section id="p3"><h2>Training curves <span id="epochTag" class="tag"></span></h2><div class="body"><canvas id="chart" width="620" height="272"></canvas></div></section>
+  <section id="p4"><h2>Eval progress</h2><div class="body" id="p4body"></div></section>
+</main>
+<script src="app.js"></script>
+</body></html>

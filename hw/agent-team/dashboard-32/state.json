@@ -1,0 +1,318 @@
+{
+ "run_id": "dashboard-32-20261219-012721",
+ "mode": "run",
+ "goal": "สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย",
+ "created": "2026-12-19T01:27:21+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "D01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D01",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D01 (1 ใน 6 บล็อก): probe + sources + collector/server\nรายละเอียดงาน: dashboard/probe.py = สคริปต์เดียวที่รันบนเครื่องเช่า (ไลบรารีมาตรฐานเท่านั้น · ส่งเข้าไปด้วย sb.exec('python3','-c',source) ทั้งไฟล์ · รับ argv) อ่านทุกอย่างในหัวข้อ goal แล้วพิมพ์ JSON: train/val ย่อให้ ≤ 400 จุด (เก็บจุดแรก จุดสุดท้าย และกระจายเท่า ๆ กัน) · eval นับต่อไฟล์ (val_predictions · baseline · predictions โดยดูทั้งชื่อจริงและ .partial ใช้ไฟล์ที่มีบรรทัดมากกว่า): done · errors (status != 200 หรือ error ไม่ว่าง) · per_upstream {x_upstream: n} · total (val = จำนวน val ใน /root/hw/results/train/split.json ถ้าอ่านได้ · hidden = จำนวนแถว manifest.csv) · ทุกส่วนที่อ่านไม่ได้ใส่ null และเพิ่มข้อความใน errors[] ไม่ throw · dashboard/sources.py: class LocalSource(hw_dir, evidence_dir) รัน probe เป็น subprocess และ put_file(bytes, remote_path) เขียนไฟล์ในเครื่อง · class ModalSource(app_name, sandbox_name) ใช้ API ใน goal (exec probe ด้วย timeout 30 วินาที · put_file ผ่าน stdin base64 · run(cmd) คืน (rc, stdout)) · dashboard/collector.py: argparse (--source local|modal · --hw-dir · --evidence-dir · --app · --sandbox · --tag · --nonce · --label · --port 8790 · --interval 5) วนเรียก probe ทุก interval ใน thread แยก เขียน state ในหน่วยความจำ + dashboard/run/state.json (atomic) · เพิ่ม collected_utc · probe_ms · tag · nonce · label · HTTP server (http.server ของไลบรารีมาตรฐาน · bind 127.0.0.1 เท่านั้น) ส่ง dashboard/static/* · /state.json · /panel1.jpg (จาก dashboard/run/panel1.jpg ถ้ามี) · probe ล้มติดกันให้ state มี stale=true และเก็บข้อความ error ล่าสุด · dashboard/fake_run.py: จำลองเครื่องเช่าในโฟลเดอร์ (--root) เขียน PHASE · train-log/val-log ที่โตขึ้นทุก 2 วินาที · jsonl ของ eval ที่โต · manifest.csv 200 แถว · git repo evidence ที่ commit ทุก 30 วินาที · ใช้ทดสอบทุกบล็อก\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/collector.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): python3 dashboard/probe.py --hw-dir <dir> --evidence-dir <dir> พิมพ์ JSON 1 ก้อน (utc · phase · evidence_sha · gpus[] · train[] · val[] · eval{} · errors[]) แม้ไม่มี nvidia-smi หรือไม่มีไฟล์ · python3 dashboard/collector.py --source local ... --port 8790 เปิด http://127.0.0.1:8790/ ได้ /state.json อัปเดตทุก ≤ 5 วินาที · มี test ใน dashboard/tests/ ผ่านด้วย python3 -m pytest dashboard/tests -q\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/probe.py · dashboard/sources.py · dashboard/collector.py · dashboard/fake_run.py · dashboard/.gitignore (ใส่ run/ และ __pycache__/) · dashboard/tests/test_probe*.py · dashboard/tests/test_collector*.py · dashboard/tests/conftest.py · ไฟล์ทดลองระหว่างรันเขียนได้ที่ dashboard/run/ และ /tmp\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:27:26+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `dashboard/probe.py`, `sources.py`, `collector.py`, `fake_run.py`, `.gitignore` and `dashboard/tests/{conftest,test_probe,test_collector}.py`, and all three done criteria pass. `python3 -m pytest dashboard/tests -q` gives 15 passed; I also ran the collector on port 8790 against `fake_run` and watched `/state.json` update every 5 seconds. `ModalSource` is checked only against a fake `modal` module, not a real Modal Sandbox. I installed pytest with pip because it wasn't in this container.\n\n- From the probe: `utc`, `phase`, `phase_since_utc`, `evidence_sha`, `gpus[{index,name,util,mem_used,mem_total}]`, `train[{step,epoch,train_loss,lr,gpu_mem_mb,ts_utc}]`, `val[{epoch,step,val_loss,val_metric,ts_utc}]`, `train_rows`, `val_rows`, `eval{val,baseline,predictions}`, `frames{train,eval}` and `errors[]`. Each `eval` entry has `file`, `partial`, `done`, `errors`, `per_upstream`, `total`, `bad_lines` and `mtime_utc`.\n- Added by the collector: `tag`, `nonce`, `label`, `collected_utc`/`collected_ts` (time of the last successful probe), `probe_ms`, `stale`, `ok`, `waiting`, `last_error` and `machine`. `machine` holds `source`, `app`, `sandbox`, `sandbox_id`, `gpu`, `gpu_count`, `uptime_s` and `price_per_hour_est`.",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D01.md",
+   "ended": "2026-12-19T01:35:21+07:00",
+   "duration_s": 475.0,
+   "review": null
+  },
+  "D02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D02",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D02 (1 ใน 6 บล็อก): หน้า dashboard 1280x720 4 ช่อง\nรายละเอียดงาน: HTML/CSS/JS ล้วนใน dashboard/static/ (index.html · app.js · style.css) · พื้นเข้ม ตัวอักษรอ่านได้ในภาพ JPEG q70 · fetch /state.json ทุก 2 วินาที · ช่อง 1 ซ้ายบน 'Rented machine (Modal)': แสดง /panel1.jpg ถ้ามี (ภาพจาก D04) ไม่งั้นแสดงการ์ดจาก state.machine (app · sandbox id · GPU · uptime · ราคา/ชม. ประมาณ) · ช่อง 2 ขวาบน 'nvidia-smi': แถบ util % และหน่วยความจำ used/total ของ GPU 0 และ 1 พร้อมตัวเลข · ช่อง 3 ซ้ายล่าง: กราฟ canvas วาดเอง train_loss ตาม step · val_loss ตาม step ของ epoch · val_metric แกนขวา · ป้าย epoch ล่าสุด · ช่อง 4 ขวาล่าง 'Eval progress': ต่อไฟล์ (validation · baseline · trained) แถบ done/total · errors · จำนวนต่อ upstream · ช่วง train ให้แสดง epoch/step ล่าสุดและเวลาที่ผ่านไปของช่วง train แทนถ้ายังไม่มี eval · มุมขวาบน: นาฬิกา UTC ถึงวินาที (นาฬิกาของเครื่องเรา อัปเดตทุก 1 วินาที) · nonce · label · phase (ตัวใหญ่ มีสี) · evidence sha สั้น · ถ้า state stale > 15 วินาทีให้ขึ้นแถบเตือนสีแดง · ห้ามใช้ CDN/ฟอนต์ภายนอก\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/static/index.html (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิด http://127.0.0.1:8790/ ด้วย Playwright viewport 1280x720 แล้วเห็นครบ 4 ช่อง + มุมจอ ไม่มี scrollbar ไม่มี error ใน console · ภาพตัวอย่าง dashboard/run/sample.jpg (จาก fake_run ช่วง train) และ sample_eval.jpg (ช่วง eval) · JPEG q70 ≤ 150 KB\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/dashboard-32/app/dashboard/collector.py (ผลของ D01: probe + sources + collector/server)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/static/ (index.html · app.js · style.css) · dashboard/tests/test_static*.py · ไฟล์ทดลองระหว่างรันเขียนได้ที่ dashboard/run/ และ /tmp\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:35:22+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "Wrote `dashboard/static/index.html`, `app.js` and `style.css`, plus the test `dashboard/tests/test_static_page.py`. The criteria pass, and the test passes against fake_run, the collector and Playwright 1280x720.\n\n- **Checks passed:** all 4 panels and the corner items show, there's no scrollbar, and there are no console errors. The test ignores 404 console messages, because `/panel1.jpg` is expected to 404 until D04's image exists. When it 404s, panel 1 falls back to the machine card.\n- **Samples:** `dashboard/run/sample.jpg` (train) and `dashboard/run/sample_eval.jpg` (eval) are JPEG q70, both about 80 KB. I viewed `sample.jpg` after fixing a broken-image bug. I did not re-view `sample_eval.jpg`, and the bug fix means the test regenerated it.\n- **Not tested:** the red stale banner never triggered in the test, so it is unchecked.",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D02.md",
+   "ended": "2026-12-19T01:37:18+07:00",
+   "duration_s": 115.4,
+   "review": null
+  },
+  "D03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D03",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D03 (1 ใน 6 บล็อก): จับ timelapse ทุก 20 วินาที + ส่งขึ้นเครื่องเช่า + ทำ mp4\nรายละเอียดงาน: Playwright python (sync) chromium headless viewport 1280x720 เปิด dashboard (--url http://127.0.0.1:8790/) ค้างไว้ 1 หน้า · ทุก 20 วินาทีตามนาฬิกาจริง (ไม่สะสม drift: กำหนดเวลาเป้าหมายเป็น t0 + 20k) อ่าน phase จาก /state.json · จับเฉพาะ phase train และ eval (--phases) · ชื่อ {phase}_{n:04d}.jpg โดย n ต่อจากภาพที่มีอยู่แล้วในโฟลเดอร์ local (กันชื่อซ้ำหลังรีสตาร์ต) · JPEG quality 70 ถ้าเกิน 150 KB ลด quality ทีละ 5 ถึงขั้นต่ำ 40 · เก็บ local ที่ --frames-dir · ส่งขึ้นเครื่องเช่าด้วย Source.put_file ไปที่ /root/evidence/evidence/live/timelapse/frames/<ชื่อ> ใน thread/คิวแยก (ไม่ให้การส่งช้าทำให้พลาดรอบจับภาพ) ลองใหม่ได้ภายใน 60 วินาทีจากเวลาจับ ถ้าเกินให้บันทึก late · log CSV: name,phase,taken_utc,uploaded_utc,bytes,quality,upload_ok,late · subcommand videos: รัน ffmpeg บนเครื่องเช่าผ่าน Source.run (cd /root/evidence/evidence/live/timelapse && ffmpeg -y -framerate 1 -i frames/train_%04d.jpg -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p train.mp4 และ eval เหมือนกัน) ถ้าไฟล์ > 10 MB ทำใหม่ด้วย -crf 32 · ข้าม phase ที่ไม่มีภาพ · ใช้ args เดียวกับ collector สำหรับเลือก Source (--source local|modal …) · หยุดด้วย Ctrl-C แล้วรอคิวส่งให้หมด\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/capture.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รันกับ fake_run + collector 3 นาทีแล้วได้ภาพ train_0001.jpg… ต่อเนื่อง ห่างกัน 20±2 วินาที ทุกภาพกว้าง 1280 q≤70 ≤ 150 KB · ภาพถูกคัดลอกไปที่ <evidence>/evidence/live/timelapse/frames/ ภายใน 60 วินาที · dashboard/run/capture_log.csv มีทุกภาพ · python3 dashboard/capture.py videos ... สร้าง train.mp4 eval.mp4 ตามคำสั่ง ffmpeg ใน README ได้ · test ผ่าน · ผู้ตรวจ (อีกค่าย) ตรวจเพิ่ม: ไม่มี secret/storage state ถูกเขียนลง app/ หรือ log · จังหวะ 20 วินาทีไม่ drift · การใช้ Modal SDK ตรงกับ API ใน goal · probe.py ไม่ throw เมื่อไฟล์ไม่มีหรือมีบรรทัดครึ่ง · collector bind 127.0.0.1\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/dashboard-32/app/dashboard/collector.py (ผลของ D01: probe + sources + collector/server)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/capture.py · dashboard/tests/test_capture*.py · ไฟล์ทดลองระหว่างรันเขียนได้ที่ dashboard/run/ และ /tmp\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "รันกับ fake_run + collector 3 นาทีแล้วได้ภาพ train_0001.jpg… ต่อเนื่อง ห่างกัน 20±2 วินาที ทุกภาพกว้าง 1280 q≤70 ≤ 150 KB · ภาพถูกคัดลอกไปที่ <evidence>/evidence/live/timelapse/frames/ ภายใน 60 วินาที · dashboard/run/capture_log.csv มีทุกภาพ · python3 dashboard/capture.py videos ... สร้าง train.mp4 eval.mp4 ตามคำสั่ง ffmpeg ใน README ได้ · test ผ่าน · ผู้ตรวจ (อีกค่าย) ตรวจเพิ่ม: ไม่มี secret/storage state ถูกเขียนลง app/ หรือ log · จังหวะ 20 วินาทีไม่ drift · การใช้ Modal SDK ตรงกับ API ใน goal · probe.py ไม่ throw เมื่อไฟล์ไม่มีหรือมีบรรทัดครึ่ง · collector bind 127.0.0.1 · ไฟล์ /workspace/plans/dashboard-32/app/dashboard/capture.py มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "started": "2026-12-19T01:35:22+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "rounds": 1,
+   "value": "I wrote `dashboard/capture.py` and `dashboard/tests/test_capture.py`. Everything in the completion criteria passes, and the whole `dashboard/tests` suite passes (38 tests).\n\n- **3-minute run with `fake_run` and the collector:** it produced `train_0001`–`0006` and `eval_0001`–`0005`, 20.00 s apart. The schedule held to within 0.05 s, so there was no drift. Every image is 1280×720, quality 70, 71–80 KB.\n- **Upload:** every image reached `<evidence>/evidence/live/timelapse/frames/` within 0.15 s and matches the local copy byte for byte. `dashboard/run/capture_log.csv` has a row for every image.\n- **`capture.py videos`:** it built `train.mp4` and `eval.mp4` (H.264, 1280×720) with the README ffmpeg command. If a video is over 10 MB it rebuilds with `-crf 32`, and it skips a phase that has no frames.\n- **Ctrl-C:** stopping waits for the upload queue to empty.\n\nThe Modal upload path was only tested with a fake `modal` module, because this container has no Modal account.",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D03.md",
+   "ended": "2026-12-19T01:49:03+07:00",
+   "duration_s": 820.9,
+   "review": "APPROVED รอบ 1 โดย cyolo2"
+  },
+  "D04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D04",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D04 (1 ใน 6 บล็อก): ช่อง 1: ภาพหน้า Modal + เบลอข้อมูลส่วนตัว\nรายละเอียดงาน: แทนช่อง Vast.ai Instances ของ README ด้วยหน้า Modal (เช่น https://modal.com/apps/<workspace>/main/deployed/<app> หรือหน้า app ที่ผู้ใช้ให้ URL) · Playwright context ใช้ storage_state จาก path ที่ผู้ใช้ให้ (อยู่นอก repo · ห้ามคัดลอก/พิมพ์เนื้อหา) · ก่อนจับภาพทุกครั้งฉีด CSS + JS: blur(6px) ทุก element ที่ข้อความตรง regex อีเมล · ยอดเงิน (\\$ ?[0-9][0-9,]*(\\.[0-9]+)?) · สตริงยาวคล้าย key (ak-/as-/tok/sk-/github_pat_/hf_ หรือ [A-Za-z0-9_-]{32,}) · และ selector เพิ่มจาก --blur-selector (ซ้ำได้) · จับภาพทุก 60 วินาที (--interval) ย่อเป็น 620x330 JPEG q70 เขียน atomic ที่ dashboard/run/panel1.jpg · ล้มเหลวให้คงภาพเก่าและ log · dashboard/login_state.py: เปิด chromium แบบมีหน้าจอ ให้ผู้ใช้ล็อกอินเอง แล้วกด Enter ใน terminal เพื่อบันทึก storage state ไปที่ path ที่ให้ (บอกให้เก็บใน _private) · ห้ามล็อกอินแทนผู้ใช้\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/panel1.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): python3 dashboard/panel1.py --url <หน้าใดก็ได้> --storage-state <ไฟล์> --once ได้ dashboard/run/panel1.jpg ขนาด 620x330 ที่อีเมล ยอดเงิน และข้อความคล้าย key ถูกเบลอ (ทดสอบกับหน้า HTML ทดสอบใน dashboard/tests/ ที่มีอีเมล $12.34 และ token ปลอม) · ไม่มี --storage-state ก็ยังได้ภาพการ์ดสำรองจาก state.machine · login_state.py มี\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/dashboard-32/app/dashboard/collector.py (ผลของ D01: probe + sources + collector/server)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/panel1.py · dashboard/login_state.py · dashboard/tests/test_panel1*.py · dashboard/tests/fixtures/panel1_page.html · ไฟล์ทดลองระหว่างรันเขียนได้ที่ dashboard/run/ และ /tmp\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:35:22+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์เสร็จแล้ว:\n- `/workspace/plans/dashboard-32/app/dashboard/panel1.py`\n- `/workspace/plans/dashboard-32/app/dashboard/login_state.py`\n- `/workspace/plans/dashboard-32/app/dashboard/tests/test_panel1.py`\n- `/workspace/plans/dashboard-32/app/dashboard/tests/fixtures/panel1_page.html`\n\nผ่านเกณฑ์แล้ว: `test_panel1.py` ผ่านครบ 3 ข้อ\n\n- **หน้าเว็บ:** `--once` กับหน้าทดสอบได้ `panel1.jpg` ขนาด 620x330\n- **การเบลอ:** ทดสอบกับอีเมล `$12.34` token ปลอม และ `--blur-selector` พบว่าถูกมาร์กให้เบลอครบ 4 จุด แต่ยังไม่ได้เปิดดูภาพ JPEG จริงว่าเบลอเห็นผลชัดแค่ไหน\n- **การ์ดสำรอง:** รันโดยไม่ใส่ `--storage-state` ก็ได้ `panel1.jpg` 620x330 จาก `state.json`\n- **`login_state.py`:** มีแล้ว แต่ยังไม่ได้รันจริง เพราะต้องมีหน้าจอและให้ผู้ใช้ล็อกอินเอง",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D04.md",
+   "ended": "2026-12-19T01:36:39+07:00",
+   "duration_s": 76.8,
+   "review": null
+  },
+  "D05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D05",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D05 (1 ใน 6 บล็อก): อัดหน้าเว็บเป็น GIF (ฉาก GPU)\nรายละเอียดงาน: Playwright record_video (viewport 1280x720 · record_video_size 1280x720) เปิด --url ค้างตาม --seconds (สูงสุด 20) · มี hook --steps <ไฟล์ .py ที่มี def run(page)> สำหรับฉากที่ต้องคลิก/อัปโหลด (เช่น ส่ง 10 รายการ) · แปลง webm → GIF ด้วย ffmpeg 2 ขั้น (palettegen/paletteuse) fps 10 กว้าง 960 · ถ้าเกิน 3 MB ลด max_colors 256→128→64 แล้วลด fps เป็น 8 · พิมพ์ขนาด ความยาว และ fps ของผล · --login: เปิด /login ของเว็บแล้วเข้าด้วย username/password จาก --user/--password-env (อ่านรหัสจาก env ไม่รับรหัสบน argv)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/gifrec.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): python3 dashboard/gifrec.py --url http://127.0.0.1:8790/ --seconds 12 --out /tmp/x.gif ได้ GIF 10 fps กว้าง 960 ยาว ≤ 20 วินาที ≤ 3 MB · มีโหมด --login สำหรับเว็บของการบ้าน (ใช้บัญชีทดสอบตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 2) · test ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/dashboard-32/app/dashboard/collector.py (ผลของ D01: probe + sources + collector/server)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/gifrec.py · dashboard/tests/test_gifrec*.py · ไฟล์ทดลองระหว่างรันเขียนได้ที่ dashboard/run/ และ /tmp\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:35:22+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/dashboard-32/app/dashboard/gifrec.py` และ `dashboard/tests/test_gifrec.py` แล้ว ผ่านเกณฑ์เสร็จ\n- **ตรวจกับ collector ที่พอร์ต 8790:** คำสั่งตามเกณฑ์ได้ GIF 10 fps กว้าง 960 ยาว 12.0 วินาที ขนาด 2.23 MB (ลดเหลือ 64 สี) test ผ่าน 4/4\n- **โหมด `--login` ยังไม่ได้ลองกับเว็บของการบ้านจริง:** test ใช้เว็บจำลองที่มี `data-testid` ตาม README\n\nตอนปิดงาน `pkill` ถูกปฏิเสธ จึงอาจยังมี `collector.py` และ `fake_run.py` ที่ผมเปิดไว้ทดสอบค้างอยู่ ทั้งสองไม่กระทบไฟล์ของบล็อกอื่น",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D05.md",
+   "ended": "2026-12-19T01:39:39+07:00",
+   "duration_s": 256.5,
+   "review": null
+  },
+  "D06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D06",
+    "depends_on": [
+     "D02",
+     "D03",
+     "D04",
+     "D05"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/dashboard-32/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้าง Live Training Dashboard + ตัวจับ timelapse + ตัวอัด GIF ที่ app/dashboard/ ใช้ร่วมกันทั้ง 2 แทร็กของเลขผู้สอบ 32 (แทร็ก A RoadCount · STUDENT_TAG hw-32a-2cab5t · nonce 2cab5tp5zu17 · แทร็ก B InvoiceFlow · STUDENT_TAG hw-32b-xp4xcb · nonce xp4xcbpv3r5m) ตาม README หัวข้อ ระบบหลักฐาน ขั้นที่ 4 (timelapse) และขั้นที่ 6 (ฉาก GPU) ที่ /workspace/ref/hw/README.md (ชนะทุกอย่างถ้าขัดกัน) · ความต่างจาก README: เครื่องเช่าไม่ใช่ Vast.ai แต่เป็น Modal Sandbox (gpu L4:2 · ไม่มี SSH · เปิดได้แค่พอร์ต 8080 ซึ่ง NGINX ใช้แล้ว) จึงอ่านข้อมูลจากเครื่องเช่าผ่าน Modal Python SDK 1.7.1 แทน SSH tunnel: modal.Sandbox.from_name(app_name, sandbox_name) · p = sb.exec('python3','-c',CODE, timeout=30, text=True) · p.stdout.read() · p.wait() · p.returncode · เขียนไฟล์ขึ้นเครื่องเช่าด้วย p = sb.exec('bash','-c','mkdir -p DIR && base64 -d > PATH') แล้ว p.stdin.write(b64bytes) · p.stdin.write_eof() · p.stdin.drain() · p.wait() · import modal แบบ lazy เฉพาะใน ModalSource (container นี้ไม่มีบัญชี Modal: ห้ามพยายามล็อกอิน · ทดสอบทุกอย่างด้วย LocalSource + ข้อมูลจำลอง) · ไฟล์บนเครื่องเช่า: /root/hw/PHASE (setup/train/eval/serve/load/failover/teardown) · /root/hw/results/train/train-log.csv (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) · /root/hw/results/train/val-log.csv (tag,ts_utc,epoch,step,val_loss,val_metric) · /root/hw/results/train/val_predictions.jsonl · /root/hw/results/quality/baseline_predictions.jsonl และ predictions.jsonl (ระหว่างรันอาจเป็นไฟล์ชื่อเดียวกันต่อท้าย .partial · 1 บรรทัดต่อ 1 รายการ มี id · model · x_upstream · status · error) · /root/hw/hidden_eval/manifest.csv (หัว id,sha256 · นับจำนวนทั้งหมด) · /root/evidence (git repo ของ branch evidence-live · sha สั้นจาก git -C /root/evidence rev-parse --short HEAD) · nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits · Python 3.11+ ไลบรารีมาตรฐาน + playwright (python) เท่านั้น · หน้าเว็บเป็น HTML/CSS/JS ล้วน ห้ามใช้ CDN หรือ build step · ffmpeg มีใน PATH (หรือรับ --ffmpeg) · ห้ามเขียน key/token/storage state ลงไฟล์ใน app/ หรือพิมพ์ลง log · ภาษาในโค้ดและ log เป็นอังกฤษ · README ของ dashboard เป็นภาษาไทย\nคุณรับผิดชอบบล็อก D06 (1 ใน 6 บล็อก): ทดสอบรวม + คู่มือรันจริง\nรายละเอียดงาน: บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · README.md: ติดตั้ง (pip install playwright · playwright install chromium) · คำสั่งเปิด collector/capture/panel1 แบบ --source modal --app <ป้ายเครื่อง> --sandbox <ป้ายเครื่อง> · ลำดับเวลา (เปิดก่อนเข้า phase train · ปิดหลังจบ eval · สั่ง videos ก่อน teardown) · วิธีตรวจว่าภาพไปถึงเครื่องเช่า · ข้อห้ามเรื่อง secret · ใส่ผลทดสอบรวมจริง (จำนวนภาพ ช่วงห่าง ขนาด) ท้าย README\nไฟล์ผลที่ต้องเขียน: /workspace/plans/dashboard-32/app/dashboard/README.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/dashboard-32/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน fake_run + collector + capture + panel1(การ์ดสำรอง) พร้อมกัน 4 นาที ผ่าน phase setup→train→eval แล้วได้ภาพ train_ และ eval_ ครบตามเกณฑ์ D03 · capture.py videos ได้ train.mp4/eval.mp4 ≤ 10 MB · pytest ผ่านทั้งหมด · README.md (ไทย) มีขั้นตอนรันกับ Modal จริงทีละคำสั่ง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/dashboard-32/app/dashboard/static/index.html (ผลของ D02: หน้า dashboard 1280x720 4 ช่อง)\n- /workspace/plans/dashboard-32/app/dashboard/capture.py (ผลของ D03: จับ timelapse ทุก 20 วินาที + ส่งขึ้นเครื่องเช่า + ทำ mp4)\n- /workspace/plans/dashboard-32/app/dashboard/panel1.py (ผลของ D04: ช่อง 1: ภาพหน้า Modal + เบลอข้อมูลส่วนตัว)\n- /workspace/plans/dashboard-32/app/dashboard/gifrec.py (ผลของ D05: อัดหน้าเว็บเป็น GIF (ฉาก GPU))\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:49:04+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/dashboard-32/app/dashboard/README.md` (ภาษาไทย มีขั้นตอนรันกับ Modal จริงทีละคำสั่งและผลทดสอบรวมท้ายไฟล์) และผ่านเกณฑ์ทั้งหมดกับข้อมูลจำลอง (`LocalSource` + `fake_run`) ส่วน Modal จริงยังไม่ได้ลองเพราะ container นี้ไม่มีบัญชี Modal\n\n- **รันพร้อมกัน 4 นาที:** ผ่าน setup→train→eval ได้ภาพ `train_` 6 ภาพและ `eval_` 5 ภาพ ห่างกัน 19.997–20.002 วินาที ขนาด 71–77 KB ต่อภาพ ทุกภาพอัปโหลดทัน (`late=0`) และการ์ดสำรองของ panel1 ถูกสร้าง\n- **`capture.py videos`:** ได้ `train.mp4` 0.12 MB และ `eval.mp4` 0.07 MB ซึ่งอยู่ในเกณฑ์ ≤ 10 MB\n- **pytest:** ผ่านทั้งหมด 38 รายการ แต่ในการรันแรกขณะโปรเซสทดสอบยังเปิดอยู่ `test_capture_cli_end_to_end` ล้มหนึ่งรายการเพราะเครื่องโหลดสูง รันใหม่ตอนเครื่องว่างผ่าน (บันทึกหมายเหตุนี้ใน README แล้ว)",
+   "error": "",
+   "out": "/workspace/.agent-team/dashboard-32-20261219-012721/out/D06.md",
+   "ended": "2026-12-19T08:16:14+07:00",
+   "duration_s": 23230.4,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.1s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T01:26:19+07:00",
+    "primary": {
+     "used_percent": 89.0,
+     "window_minutes": 1440,
+     "resets": "2026-12-19 20:56"
+    },
+    "session_pct": 89,
+    "week_pct": 89,
+    "plan": "free"
+   },
+   "stop_reason": "โควตา 89% ≥ เกณฑ์ 80%"
+  },
+  "cyolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T01:26:23+07:00",
+    "primary": {
+     "used_percent": 3.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 21:35"
+    },
+    "week_pct": 3,
+    "plan": "free"
+   }
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.1s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-19T01:27:21+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "",
+    "week_pct": 10,
+    "week_resets": ""
+   }
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.0s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-19T01:27:24+07:00",
+    "source": "/usage",
+    "session_pct": 94,
+    "session_resets": "",
+    "week_pct": 19,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 94% ≥ เกณฑ์ 80%"
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "cyolo2",
+  "yolo1",
+  "yolo2"
+ ]
+}
