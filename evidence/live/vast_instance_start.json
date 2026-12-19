@@ -1,0 +1,21 @@
+{
+ "provider": "modal",
+ "note": "Modal Sandbox stands in for a Vast.ai instance (allowed by instructor)",
+ "label": "hw-32b-xp4xcb",
+ "app_name": "hw-32b-xp4xcb",
+ "sandbox_name": "hw-32b-xp4xcb",
+ "sandbox_id": "sb-W4gOBDeRLNmMPFIv5ZNvhn",
+ "gpu_request": "L4:2",
+ "cpu_request": 12.0,
+ "memory_mb_request": 49152,
+ "timeout_h": 4.0,
+ "created_utc": "2026-12-19T05:45:23Z",
+ "num_gpus": 2,
+ "gpus": [
+  "0, NVIDIA L4, 23034 MiB, 620.70.10",
+  "1, NVIDIA L4, 23034 MiB, 620.70.10"
+ ],
+ "nproc": 28,
+ "hostname": "modal",
+ "written_utc": "2026-12-19T05:46:20Z"
+}
